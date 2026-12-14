@@ -2,12 +2,16 @@
 
 ## Architecture
 
-The agent is one LangGraph `StateGraph` over a typed state ([diagram](docs/graph.md)).
+![Architecture of the agent](docs/architecture.png)
+
+The agent is one LangGraph `StateGraph` over a typed state ([node-by-node diagram](docs/graph.md)).
 The design rule is a split of duties: **the model drafts, code decides, code counts.**
 
 - **The model drafts.** Claude Sonnet reads the request into a schema, words the questions, picks title variants and drives the search tools. Claude Haiku judges each posting for relevance and extracts skills, in batches that run in parallel through `Send`. Every model output is a Pydantic schema.
 - **Code decides.** Routing is small functions on conditional edges. "Ask or not" checks named slots against the parsed request and the size of the market. "Enough or broaden" counts relevant postings against a threshold and allows two retries.
 - **Code counts.** Medians, shares, confidence tags, the salary band and the outlook label are computed in Python. The model only writes sentences around them, and a check compares every number in its text with the facts; a mismatch forces one redraft.
+
+The state is one `TypedDict` grouped by stage (request, criteria, plan, postings, verdicts, statistics, brief). Fields that several steps or parallel branches write (postings, verdicts, extracted skills, assumptions) have reducers, so results merge instead of overwriting each other.
 
 Postings come from three sources (Adzuna, JobDataLake, Jooble), each a `@tool` mapped to one `Posting` shape and de-duplicated by a state reducer. The fetch loop is bounded at 8 tool calls per attempt.
 

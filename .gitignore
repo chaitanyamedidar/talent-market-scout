@@ -13,3 +13,5 @@ __pycache__/
 AGENTS.md
 *Assessment*.pdf
 .streamlit/secrets.toml
+# local export of the write-up for Google Docs
+*.docx

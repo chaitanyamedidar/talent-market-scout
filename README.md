@@ -24,9 +24,8 @@ holds `brief.json`, `brief.md`, `brief.pdf` and `questions.json` (the questions 
 
 ## The graph
 
-![The agent graph](docs/graph.png)
-
-The same diagram as text, with notes: [docs/graph.md](docs/graph.md).
+The graph diagram, with notes on each node and edge, is in [docs/graph.md](docs/graph.md)
+([image](docs/graph.png)). Where each requirement lives in the code:
 
 | Requirement | Where |
 |---|---|
