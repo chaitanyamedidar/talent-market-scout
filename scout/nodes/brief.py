@@ -95,6 +95,29 @@ def plan_insights(stats: dict) -> list[dict]:
     return insights
 
 
+def insight_headline(insight: dict) -> str:
+    """The one figure a skimming reader should take from an insight. Built in code."""
+    facts, id_ = insight["facts"], insight["id"]
+    if id_ == "demand_volume":
+        if not facts["relevant_postings_analysed"]:
+            return "No relevant postings found"
+        return f"{facts['relevant_postings_analysed']} relevant postings from {facts['distinct_employers']} employers"
+    if id_ == "demand_recency":
+        return f"{facts['posted_last_14_days_pct']}% posted in the last 14 days"
+    if id_ == "top_employers":
+        return f"Top 5 employers hold {facts['top_5_employers_share_pct']}% of postings"
+    if id_ == "pay_range":
+        if facts.get("enough_data_for_a_range") is False:
+            return "Not enough pay data for a range"
+        return f"Median pay {facts['median']:,.0f} {facts['currency']} a year"
+    if id_ == "pay_disclosure":
+        return f"{facts['stated_pay_share_pct']}% of postings state pay"
+    if id_ == "top_skills":
+        names = [s["skill"] for s in facts["top_skills"][:3]]
+        return ("Most requested: " + ", ".join(names)) if names else "No skills named in the postings"
+    return ""
+
+
 def facts_payload(state: ScoutState) -> dict:
     stats = state["stats"]
     return {
@@ -103,7 +126,8 @@ def facts_payload(state: ScoutState) -> dict:
         "interpretation": state.get("interpretation"),
         "evidence_is_thin": stats["counts"]["relevant"] < settings.medium_confidence_min,
         "insights": [
-            {"id": i["id"], "dimension": i["dimension"], "postings_behind_it": i["postings_count"], "facts": i["facts"]}
+            {"id": i["id"], "dimension": i["dimension"], "headline_shown_before_it": insight_headline(i),
+             "postings_behind_it": i["postings_count"], "facts": i["facts"]}
             for i in plan_insights(stats)
         ],
         "most_common_titles": stats["demand"]["most_common_titles"],
@@ -249,6 +273,7 @@ def finalise(state: ScoutState) -> dict:
     insights = [
         {
             "dimension": insight["dimension"],
+            "headline": insight_headline(insight),
             "statement": written.get(insight["id"]) or _fallback_statement(insight),
             "confidence": insight["confidence"],
             "confidence_reason": insight["confidence_reason"],

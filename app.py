@@ -12,6 +12,7 @@ from __future__ import annotations
 import hmac
 import json
 import os
+import threading
 
 import streamlit as st
 
@@ -26,9 +27,11 @@ try:
 except Exception:  # no secrets file: running locally with .env
     pass
 
-from scout import voice  # noqa: E402
+from scout import pdf, voice  # noqa: E402
 from scout.config import settings  # noqa: E402
+from scout.render import brief_to_markdown  # noqa: E402
 from scout.runner import Runner, RunResult  # noqa: E402
+from scout.schemas import MarketBrief  # noqa: E402
 
 EXAMPLES = ["Data Analyst, Bangalore", "Engineer, Texas", "Senior Backend Engineer, London, Python, in GBP"]
 
@@ -73,6 +76,13 @@ def require_password() -> None:
 @st.cache_resource
 def get_runner(user_id: str) -> Runner:
     return Runner(user_id=user_id)
+
+
+@st.cache_resource
+def warm_up_voice() -> bool:
+    """Load the speech model once, in the background, when the page first opens."""
+    threading.Thread(target=voice.warm_up, daemon=True).start()
+    return True
 
 
 def missing_keys() -> list[str]:
@@ -140,15 +150,22 @@ def screen_request(runner: Runner) -> None:
     st.write("Describe the role you are hiring for. A role and a location are enough.")
 
     if voice.available():
+        warm_up_voice()
         with st.expander("Or say it (transcribed on this machine)"):
             audio = st.audio_input("Record your request")
             if audio is not None:
                 clip = audio.getvalue()
-                if st.session_state.get("last_clip") != hash(clip):
+                is_new = st.session_state.get("last_clip") != hash(clip)
+                again = st.button(
+                    "Transcribe again",
+                    help="Runs the same recording through a larger model: slower, and usually "
+                    "better with accents, noise and unusual names. To re-record, use the microphone again.",
+                )
+                if is_new or again:
                     st.session_state["last_clip"] = hash(clip)
-                    with st.spinner("Transcribing…"):
+                    with st.spinner("Transcribing more carefully…" if again else "Transcribing…"):
                         try:
-                            heard = voice.transcribe(clip)
+                            heard = voice.transcribe(clip, accurate=again)
                         except Exception:  # unreadable audio: fall back to typing
                             heard = ""
                     if heard:
@@ -278,8 +295,10 @@ def screen_brief(result: RunResult) -> None:
     third.metric("Postings fetched", notes["postings_fetched"])
 
     brief_tab, json_tab, run_tab = st.tabs(["Brief", "JSON", "Run details"])
+    model = MarketBrief.model_validate(brief)
     with brief_tab:
-        st.markdown(state["brief_markdown"])
+        # Same brief as the saved Markdown, with colour badges for the outlook and confidence.
+        st.markdown(brief_to_markdown(model, state["request"], state["plan"], rich=True))
     with json_tab:
         st.json(brief)
     with run_tab:
@@ -299,15 +318,19 @@ def screen_brief(result: RunResult) -> None:
                 st.write(f"- {issue}")
         st.caption(f"Run id: {result.thread_id}")
 
-    left, right = st.columns(2)
-    left.download_button(
-        "Download brief (Markdown)", state["brief_markdown"], "brief.md", "text/markdown",
-        use_container_width=True,
+    columns = st.columns(3 if pdf.available() else 2)
+    columns[0].download_button(
+        "Download Markdown", state["brief_markdown"], "brief.md", "text/markdown", use_container_width=True
     )
-    right.download_button(
-        "Download brief (JSON)", json.dumps(brief, indent=2, ensure_ascii=False), "brief.json",
+    columns[1].download_button(
+        "Download JSON", json.dumps(brief, indent=2, ensure_ascii=False), "brief.json",
         "application/json", use_container_width=True,
     )
+    if pdf.available():
+        columns[2].download_button(
+            "Download PDF", pdf.brief_to_pdf(model, state["request"], state["plan"]), "brief.pdf",
+            "application/pdf", use_container_width=True,
+        )
 
 
 # --- Page ------------------------------------------------------------------------

@@ -38,6 +38,10 @@ distro==1.9.0
     # via langsmith
 docstring-parser==0.18.0
     # via anthropic
+fonttools==4.69.1
+    # via fpdf2
+fpdf2==2.9.0
+    # via talent-market-scout
 googleapis-common-protos==1.76.0
     # via opentelemetry-exporter-otlp-proto-http
 h11==0.16.0
@@ -174,7 +178,9 @@ packaging==26.4
 pandas==3.1.2
     # via streamlit
 pillow==13.0.0
-    # via streamlit
+    # via
+    #   fpdf2
+    #   streamlit
 protobuf==7.37.0
     # via
     #   googleapis-common-protos

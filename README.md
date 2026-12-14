@@ -16,11 +16,11 @@ against them; it never produces a figure itself.
 3. **Plans and gathers.** A search plan (title variants, keywords, date range) is drafted, optionally shown for approval, then run against up to three job sources through tool calls. Postings are de-duplicated across sources.
 4. **Screens and broadens.** Each posting is judged for relevance. If too few are relevant the search is widened, at most twice, and the brief says so.
 5. **Analyses.** Skills are extracted in parallel batches, name variants are merged, and the statistics are computed: counts, recency, top employers, median pay and the middle 50%, share of postings that state pay.
-6. **Writes the brief** as JSON and Markdown: summary, insights with a confidence tag and posting count, recommendations (job title, salary band, top skills), a hiring outlook, and run notes.
+6. **Writes the brief** as JSON and Markdown: summary, insights with a confidence tag and posting count, recommendations (job title, salary band, top skills), a hiring outlook, and run notes. The Markdown opens with an at-a-glance block and gives every insight a bold headline built in code, so it can be skimmed. A PDF copy is written as well when `fpdf2` is installed (it comes with the `ui` extra).
 
 Example output: [clear request](samples/clear_data_analyst_bangalore/brief.md) and
 [ambiguous request](samples/ambiguous_engineer_texas/brief.md). Each sample folder
-holds `brief.json`, `brief.md` and `questions.json` (the questions asked and the answers given).
+holds `brief.json`, `brief.md`, `brief.pdf` and `questions.json` (the questions asked and the answers given).
 
 ## The graph
 
@@ -80,7 +80,7 @@ Command line:
 uv run python cli.py "Data Analyst, Bangalore"
 uv run python cli.py "Engineer, Texas"
 uv run python cli.py "Engineer, Texas" --approve-plan          # also pause on the search plan
-uv run python cli.py "Engineer, Texas" --save samples/my_run   # write brief.json, brief.md, questions.json
+uv run python cli.py "Engineer, Texas" --save samples/my_run   # write brief.json, brief.md, brief.pdf, questions.json
 uv run python cli.py --recover <run id>                        # continue a run that crashed
 ```
 

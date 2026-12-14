@@ -1,46 +1,96 @@
-"""Render a MarketBrief as Markdown. Presentation only: no numbers are computed here."""
+"""Render a MarketBrief as Markdown. Presentation only: no numbers are computed here.
+
+The brief is laid out for a reader who skims: an "At a glance" block first, a
+bold headline on every insight, and figures in bold in the summary.
+
+``rich=True`` adds Streamlit colour badges (outlook and confidence) for the web
+UI. The plain form is what is saved to disk and renders anywhere, e.g. GitHub.
+"""
 
 from __future__ import annotations
 
+import re
+
 from scout.schemas import MarketBrief
+
+OUTLOOK_COLOUR = {"Favourable": "green", "Competitive": "orange", "Hard to fill": "red"}
+CONFIDENCE_COLOUR = {"High": "green", "Medium": "orange", "Low": "red"}
+
+# A figure worth the eye: 83, 184,000, $175,000, 41%, 3.5. Numbers that only name a
+# window or a group ("last 14 days", "middle 50%", "top 5") are left plain.
+NUMBER = re.compile(
+    r"(?<![\w*$])(?<!last )(?<!middle )(?<!top )(?<!past )"
+    r"(\$?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?%?)(?![\w*])"
+)
 
 
 def _money(value: float, currency: str) -> str:
     return f"{currency} {value:,.0f}"
 
 
-def brief_to_markdown(brief: MarketBrief, request: dict, plan: dict) -> str:
-    notes = brief.run_notes
+def bold_figures(text: str) -> str:
+    """Put the figures in a sentence in bold, so they stand out when skimming."""
+    return NUMBER.sub(r"**\1**", text)
+
+
+def salary_band_text(brief: MarketBrief) -> str:
+    band = brief.recommendations.salary_band
+    if not band:
+        return "Not enough postings state pay"
+    return f"{_money(band.low, band.currency)} to {_money(band.high, band.currency)} per {band.period}"
+
+
+def demand_text(brief: MarketBrief) -> str:
+    first = next((i for i in brief.insights if i.headline), None)
+    return first.headline if first else f"{brief.run_notes.postings_relevant} relevant postings"
+
+
+def _badge(text: str, colour: str, rich: bool) -> str:
+    return f":{colour}-badge[{text}]" if rich else f"**{text}**"
+
+
+def brief_to_markdown(brief: MarketBrief, request: dict, plan: dict, rich: bool = False) -> str:
+    notes, rec, outlook = brief.run_notes, brief.recommendations, brief.hiring_outlook
     searched = plan.get("location") or f"the whole country ({plan.get('country_code', '').upper()})"
     requested = request.get("location") or searched
     lines = [f"# Talent market brief: {request['role_title']}, {requested}", ""]
     if searched.lower() != requested.lower():
         lines += [f"_Too few postings were found in {requested}, so the figures below cover {searched}._", ""]
+
     lines += [
-        "## Summary",
-        brief.summary,
+        "## At a glance",
         "",
-        f"## Hiring outlook: {brief.hiring_outlook.label}",
-        brief.hiring_outlook.reason,
+        "| | |",
+        "|---|---|",
+        f"| **Hiring outlook** | {_badge(outlook.label, OUTLOOK_COLOUR[outlook.label], rich)} |",
+        f"| **Demand** | **{demand_text(brief)}** |",
+        f"| **Salary band** | **{salary_band_text(brief)}** |",
+        f"| **Top skills** | **{', '.join(rec.top_skills) or 'None named in the postings'}** |",
+        f"| **Advertise as** | **{rec.job_title}** |",
+        "",
+        "## Summary",
+        bold_figures(brief.summary),
+        "",
+        f"## Hiring outlook: {outlook.label}",
+        bold_figures(outlook.reason),
         "",
         "## Insights",
-        "",
-        "| Dimension | Finding | Confidence | Postings |",
-        "|---|---|---|---|",
     ]
-    for insight in brief.insights:
-        finding = insight.statement.replace("|", "/").replace("\n", " ")
-        lines.append(
-            f"| {insight.dimension} | {finding} | **{insight.confidence}**: {insight.confidence_reason} | {insight.postings_count} |"
-        )
 
-    rec = brief.recommendations
+    dimension = None
+    for insight in brief.insights:
+        if insight.dimension != dimension:
+            dimension = insight.dimension
+            lines += ["", f"### {dimension}", ""]
+        statement = insight.statement.replace("\n", " ")
+        headline = f"**{insight.headline}.** " if insight.headline else ""
+        tag = _badge(f"{insight.confidence} confidence", CONFIDENCE_COLOUR[insight.confidence], rich)
+        lines.append(f"- {headline}{statement}  ")
+        lines.append(f"  {tag} · {insight.postings_count} postings · _{insight.confidence_reason}_")
+
     lines += ["", "## Recommendations", "", f"- **Job title:** {rec.job_title}"]
     if rec.salary_band:
-        band = rec.salary_band
-        lines.append(
-            f"- **Salary band:** {_money(band.low, band.currency)} to {_money(band.high, band.currency)} per {band.period}. {rec.salary_note}"
-        )
+        lines.append(f"- **Salary band:** {salary_band_text(brief)}. {rec.salary_note}")
     else:
         lines.append(f"- **Salary band:** {rec.salary_note}")
     lines.append(

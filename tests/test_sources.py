@@ -113,7 +113,9 @@ def test_one_source_failing_does_not_stop_the_other(fakes, monkeypatch):
     assert state["source_status"]["jooble"]["open"] is True and "adzuna" not in state["source_status"]
     report = state["source_report"]
     assert report["adzuna"] == {"calls": 1, "postings": 8, "errors": []}
-    assert report["jooble"] == {"calls": 1, "postings": 0, "errors": ["rate_limited"]}  # the 2nd call was refused
+    # Calls requested in the same turn run side by side, so both Jooble calls went out
+    # and failed; the breaker then keeps Jooble out of every later turn.
+    assert report["jooble"] == {"calls": 2, "postings": 0, "errors": ["rate_limited", "rate_limited"]}
     notes = state["brief"]["run_notes"]
     assert notes["postings_relevant"] == 8 and any("jooble became unavailable" in i for i in notes["issues"])
 

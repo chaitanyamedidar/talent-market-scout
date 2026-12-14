@@ -3,16 +3,16 @@
   "questions_shown": [
     {
       "slot": "role_family",
-      "text": "Which kind of engineer are you hiring?",
+      "text": "Which type of engineer are you hiring?",
       "answer_type": "single",
       "max_select": 1,
       "options": [
         {
-          "label": "Software / IT",
+          "label": "Software / Data",
           "value": "software engineer"
         },
         {
-          "label": "Electrical / Hardware",
+          "label": "Electrical / Power",
           "value": "electrical engineer"
         },
         {
@@ -20,12 +20,12 @@
           "value": "mechanical engineer"
         },
         {
-          "label": "Civil / Structural / Project",
+          "label": "Civil / Construction",
           "value": "civil engineer"
         },
         {
-          "label": "Sales / Customer Engineering",
-          "value": "sales engineer"
+          "label": "IT Security",
+          "value": "security engineer"
         },
         {
           "label": "Any / not sure",
@@ -33,7 +33,7 @@
         }
       ],
       "recommended": null,
-      "reason": "'Engineer' spans very different disciplines with separate talent pools and pay."
+      "reason": "Engineer covers very different disciplines, so this sets the whole search."
     },
     {
       "slot": "location_scope",
@@ -46,16 +46,16 @@
           "value": "Texas"
         },
         {
-          "label": "Austin",
-          "value": "Austin, Texas"
+          "label": "Houston",
+          "value": "Houston, Texas"
         },
         {
-          "label": "Dallas-Fort Worth",
+          "label": "Dallas",
           "value": "Dallas, Texas"
         },
         {
-          "label": "Houston",
-          "value": "Houston, Texas"
+          "label": "Austin",
+          "value": "Austin, Texas"
         },
         {
           "label": "San Antonio",
@@ -67,22 +67,22 @@
         }
       ],
       "recommended": null,
-      "reason": "Narrows the search to the metro areas you can actually hire in."
+      "reason": "Narrows results to the city or area you can actually hire in."
     },
     {
       "slot": "specialisation",
-      "text": "Optional: any specialisation? For example power systems, network security, or structural design.",
+      "text": "Optional: any specialty? For example backend, controls, substation, quality or structural.",
       "answer_type": "text",
       "max_select": 1,
       "options": [],
       "recommended": null,
-      "reason": "Focuses results on the specific engineering niche you need."
+      "reason": "Focuses results on the specific kind of engineering work you need."
     }
   ],
   "answers": [
     {
       "slot": "role_family",
-      "question": "Which kind of engineer are you hiring?",
+      "question": "Which type of engineer are you hiring?",
       "answer": "Software"
     },
     {
@@ -92,7 +92,7 @@
     },
     {
       "slot": "specialisation",
-      "question": "Optional: any specialisation? For example power systems, network security, or structural design.",
+      "question": "Optional: any specialty? For example backend, controls, substation, quality or structural.",
       "answer": "backend"
     }
   ]

@@ -17,6 +17,7 @@ dependencies = [
 [project.optional-dependencies]
 observability = ["langfuse"]
 ui = [
+    "fpdf2>=2.9.0",
     "streamlit>=1.68.0",
 ]
 voice = [

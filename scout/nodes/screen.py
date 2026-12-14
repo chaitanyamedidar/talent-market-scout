@@ -188,7 +188,7 @@ def screen(state: ScoutState) -> dict:
 
     fallback_batches = 0
     if batches:
-        with ThreadPoolExecutor(max_workers=min(6, len(batches))) as pool:
+        with ThreadPoolExecutor(max_workers=min(8, len(batches))) as pool:
             for verdicts, used_model in pool.map(lambda b: _screen_batch(b, state), batches):
                 new_verdicts.update(verdicts)
                 fallback_batches += 0 if used_model else 1

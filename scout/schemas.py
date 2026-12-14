@@ -237,6 +237,7 @@ class BriefProse(BaseModel):
 
 class Insight(BaseModel):
     dimension: Literal["Demand & volume", "Compensation", "Skills"]
+    headline: str = Field(default="", description="The key figure in a few words, built in code, for skimming.")
     statement: str
     confidence: Confidence
     confidence_reason: str

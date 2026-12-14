@@ -15,7 +15,9 @@ import logging
 import sys
 from pathlib import Path
 
+from scout import pdf
 from scout.runner import Runner, RunResult
+from scout.schemas import MarketBrief
 
 
 def parse_answer(question: dict, raw: str) -> dict:
@@ -108,6 +110,9 @@ def save(result: RunResult, folder: str) -> None:
         "answers": state.get("qa_log") or [],
     }
     (out / "questions.json").write_text(json.dumps(questions, indent=2, ensure_ascii=False), encoding="utf-8")
+    if pdf.available():
+        document = pdf.brief_to_pdf(MarketBrief.model_validate(state["brief"]), state["request"], state["plan"])
+        (out / "brief.pdf").write_bytes(document)
     print(f"Saved to {out}")
 
 

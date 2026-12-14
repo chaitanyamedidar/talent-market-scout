@@ -41,8 +41,8 @@ def get_model(tier: Tier) -> ChatAnthropic:
 
 
 def tool_model(tools: Sequence):
-    """The reasoning model with tools bound, for the fetch loop."""
-    return get_model("reasoning").bind_tools(list(tools))
+    """A model with the job tools bound, for the fetch loop."""
+    return get_model("fast" if settings.fetch_tier == "fast" else "reasoning").bind_tools(list(tools))
 
 
 def structured(tier: Tier, schema: type[T], system: str, user: str) -> T:
