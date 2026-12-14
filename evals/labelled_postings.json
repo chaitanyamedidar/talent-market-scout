@@ -1,0 +1,456 @@
+{
+ "about": "Hand-labelled evaluation set for relevance screening and skill extraction. The postings are synthetic: written for this project and modelled on the kinds of titles the live job sources returned (including the near-misses), so no third-party posting text is redistributed. 'relevant' answers: would a recruiter hiring for this role count the posting as competing demand for the same candidates? 'borderline' marks cases where a reasonable person could label it the other way.",
+ "sets": {
+  "A": {
+   "name": "data_analyst",
+   "request": {
+    "role_title": "Data Analyst"
+   },
+   "criteria": {
+    "role_family": {
+     "values": [
+      "data analysis"
+     ]
+    }
+   },
+   "title_variants": [
+    "Data Analyst",
+    "Business Data Analyst",
+    "Reporting Analyst",
+    "Data Analytics Specialist"
+   ]
+  },
+  "B": {
+   "name": "backend_engineer",
+   "request": {
+    "role_title": "Engineer"
+   },
+   "criteria": {
+    "role_family": {
+     "values": [
+      "software engineering"
+     ]
+    },
+    "specialisation": {
+     "values": [
+      "backend"
+     ]
+    }
+   },
+   "title_variants": [
+    "Software Engineer",
+    "Backend Engineer",
+    "Software Developer",
+    "Backend Developer"
+   ]
+  }
+ },
+ "postings": [
+  {
+   "id": 0,
+   "set": "A",
+   "title": "Data Analyst",
+   "company": "Example Employer 0",
+   "description": "Analyse sales data using SQL and Excel and build Power BI dashboards.",
+   "relevant": true,
+   "skills": [
+    "SQL",
+    "Excel",
+    "Power BI"
+   ],
+   "borderline": false
+  },
+  {
+   "id": 1,
+   "set": "A",
+   "title": "Senior Data Analyst - Marketing",
+   "company": "Example Employer 1",
+   "description": "Own campaign performance analysis. Python, SQL and Tableau required.",
+   "relevant": true,
+   "skills": [
+    "Python",
+    "SQL",
+    "Tableau"
+   ],
+   "borderline": false
+  },
+  {
+   "id": 2,
+   "set": "A",
+   "title": "Business Data Analyst",
+   "company": "Example Employer 2",
+   "description": "Work with stakeholders to turn data into insights. Strong SQL needed.",
+   "relevant": true,
+   "skills": [
+    "SQL"
+   ],
+   "borderline": false
+  },
+  {
+   "id": 3,
+   "set": "A",
+   "title": "Data Engineer",
+   "company": "Example Employer 3",
+   "description": "Build ETL pipelines on AWS with Spark and Airflow.",
+   "relevant": false,
+   "skills": [
+    "ETL",
+    "AWS",
+    "Spark",
+    "Airflow"
+   ],
+   "borderline": false
+  },
+  {
+   "id": 4,
+   "set": "A",
+   "title": "Accounting & Reporting Analyst - Accounts Payable",
+   "company": "Example Employer 4",
+   "description": "Process supplier invoices and support month-end close in SAP.",
+   "relevant": false,
+   "skills": [
+    "SAP"
+   ],
+   "borderline": false
+  },
+  {
+   "id": 5,
+   "set": "A",
+   "title": "Clinical Data Analyst",
+   "company": "Example Employer 5",
+   "description": "Review clinical trial data listings and raise queries with study sites. SAS experience preferred.",
+   "relevant": false,
+   "skills": [
+    "SAS"
+   ],
+   "borderline": true
+  },
+  {
+   "id": 6,
+   "set": "A",
+   "title": "Data Scientist",
+   "company": "Example Employer 6",
+   "description": "Build machine learning models in PyTorch and deploy them to production.",
+   "relevant": false,
+   "skills": [
+    "Machine Learning",
+    "PyTorch"
+   ],
+   "borderline": false
+  },
+  {
+   "id": 7,
+   "set": "A",
+   "title": "Analyst, Data Management",
+   "company": "Example Employer 7",
+   "description": "Maintain reference data and run reconciliations for trade settlement systems.",
+   "relevant": false,
+   "skills": [],
+   "borderline": true
+  },
+  {
+   "id": 8,
+   "set": "A",
+   "title": "Junior Data Analyst",
+   "company": "Example Employer 8",
+   "description": "Entry-level role. Excel and basic SQL, with willingness to learn Python.",
+   "relevant": true,
+   "skills": [
+    "Excel",
+    "SQL",
+    "Python"
+   ],
+   "borderline": false
+  },
+  {
+   "id": 9,
+   "set": "A",
+   "title": "Reporting Analyst",
+   "company": "Example Employer 9",
+   "description": "Create weekly reports and dashboards in Power BI and Excel for the operations team.",
+   "relevant": true,
+   "skills": [
+    "Power BI",
+    "Excel"
+   ],
+   "borderline": false
+  },
+  {
+   "id": 10,
+   "set": "A",
+   "title": "Sales Executive",
+   "company": "Example Employer 10",
+   "description": "Our data analyst team will support you with qualified leads. Meet monthly sales targets.",
+   "relevant": false,
+   "skills": [],
+   "borderline": false
+  },
+  {
+   "id": 11,
+   "set": "A",
+   "title": "Data Analytics Specialist",
+   "company": "Example Employer 11",
+   "description": "Analyse customer behaviour data with SQL and Looker.",
+   "relevant": true,
+   "skills": [
+    "SQL",
+    "Looker"
+   ],
+   "borderline": false
+  },
+  {
+   "id": 12,
+   "set": "A",
+   "title": "Business Analyst - Requirements",
+   "company": "Example Employer 12",
+   "description": "Gather requirements from business users and write user stories in JIRA for the development team.",
+   "relevant": false,
+   "skills": [
+    "JIRA"
+   ],
+   "borderline": false
+  },
+  {
+   "id": 13,
+   "set": "A",
+   "title": "DATA ANALYST L3",
+   "company": "Example Employer 13",
+   "description": "",
+   "relevant": true,
+   "skills": [],
+   "borderline": false
+  },
+  {
+   "id": 14,
+   "set": "A",
+   "title": "Product Analyst",
+   "company": "Example Employer 14",
+   "description": "Analyse product usage data and A/B tests using SQL and Python.",
+   "relevant": true,
+   "skills": [
+    "A/B Testing",
+    "SQL",
+    "Python"
+   ],
+   "borderline": true
+  },
+  {
+   "id": 15,
+   "set": "A",
+   "title": "GIS Analyst - Data Solutions",
+   "company": "Example Employer 15",
+   "description": "Maintain spatial datasets in ArcGIS and QGIS.",
+   "relevant": false,
+   "skills": [
+    "ArcGIS",
+    "QGIS"
+   ],
+   "borderline": false
+  },
+  {
+   "id": 16,
+   "set": "B",
+   "title": "Backend Engineer",
+   "company": "Example Employer 16",
+   "description": "Build services in Java and Spring Boot with PostgreSQL.",
+   "relevant": true,
+   "skills": [
+    "Java",
+    "Spring Boot",
+    "PostgreSQL"
+   ],
+   "borderline": false
+  },
+  {
+   "id": 17,
+   "set": "B",
+   "title": "Senior Software Engineer",
+   "company": "Example Employer 17",
+   "description": "Build distributed server-side services in Go, deployed on Kubernetes.",
+   "relevant": true,
+   "skills": [
+    "Go",
+    "Kubernetes"
+   ],
+   "borderline": false
+  },
+  {
+   "id": 18,
+   "set": "B",
+   "title": "Software Engineer",
+   "company": "Example Employer 18",
+   "description": "",
+   "relevant": true,
+   "skills": [],
+   "borderline": false
+  },
+  {
+   "id": 19,
+   "set": "B",
+   "title": "Frontend Engineer",
+   "company": "Example Employer 19",
+   "description": "Build user interfaces in React and TypeScript.",
+   "relevant": false,
+   "skills": [
+    "React",
+    "TypeScript"
+   ],
+   "borderline": false
+  },
+  {
+   "id": 20,
+   "set": "B",
+   "title": "Sales Engineer",
+   "company": "Example Employer 20",
+   "description": "Support the sales team with product demonstrations for enterprise customers.",
+   "relevant": false,
+   "skills": [],
+   "borderline": false
+  },
+  {
+   "id": 21,
+   "set": "B",
+   "title": "Mechanical Engineer",
+   "company": "Example Employer 21",
+   "description": "Produce building services drawings in AutoCAD and Revit.",
+   "relevant": false,
+   "skills": [
+    "AutoCAD",
+    "Revit"
+   ],
+   "borderline": false
+  },
+  {
+   "id": 22,
+   "set": "B",
+   "title": "Software Developer - Backend (Python)",
+   "company": "Example Employer 22",
+   "description": "Own our payment services, written in Django and Celery and hosted on AWS.",
+   "relevant": true,
+   "skills": [
+    "Python",
+    "Django",
+    "Celery",
+    "AWS"
+   ],
+   "borderline": false
+  },
+  {
+   "id": 23,
+   "set": "B",
+   "title": "Full Stack Engineer",
+   "company": "Example Employer 23",
+   "description": "Work across a Node.js backend and a React frontend, with MongoDB.",
+   "relevant": true,
+   "skills": [
+    "Node.js",
+    "React",
+    "MongoDB"
+   ],
+   "borderline": true
+  },
+  {
+   "id": 24,
+   "set": "B",
+   "title": "iOS Engineer",
+   "company": "Example Employer 24",
+   "description": "Build our iPhone app in Swift and SwiftUI.",
+   "relevant": false,
+   "skills": [
+    "Swift",
+    "SwiftUI"
+   ],
+   "borderline": false
+  },
+  {
+   "id": 25,
+   "set": "B",
+   "title": "Staff Software Engineer, Platform",
+   "company": "Example Employer 25",
+   "description": "Lead the design of our core backend platform in Java, Kafka and AWS.",
+   "relevant": true,
+   "skills": [
+    "Java",
+    "Kafka",
+    "AWS"
+   ],
+   "borderline": false
+  },
+  {
+   "id": 26,
+   "set": "B",
+   "title": "QA Automation Engineer",
+   "company": "Example Employer 26",
+   "description": "Write Selenium tests that run in Jenkins.",
+   "relevant": false,
+   "skills": [
+    "Selenium",
+    "Jenkins"
+   ],
+   "borderline": true
+  },
+  {
+   "id": 27,
+   "set": "B",
+   "title": "DevOps Engineer",
+   "company": "Example Employer 27",
+   "description": "Manage infrastructure with Terraform and Kubernetes on AWS. On-call rota.",
+   "relevant": false,
+   "skills": [
+    "Terraform",
+    "Kubernetes",
+    "AWS"
+   ],
+   "borderline": false
+  },
+  {
+   "id": 28,
+   "set": "B",
+   "title": "Software Engineering Manager",
+   "company": "Example Employer 28",
+   "description": "Manage a team of eight backend engineers: hiring, coaching and delivery.",
+   "relevant": false,
+   "skills": [],
+   "borderline": true
+  },
+  {
+   "id": 29,
+   "set": "B",
+   "title": "Software Engineer II - API Services",
+   "company": "Example Employer 29",
+   "description": "Build microservices in C# and .NET on Azure with SQL Server.",
+   "relevant": true,
+   "skills": [
+    "C#",
+    ".NET",
+    "Azure",
+    "SQL Server"
+   ],
+   "borderline": false
+  },
+  {
+   "id": 30,
+   "set": "B",
+   "title": "Civil Engineer",
+   "company": "Example Employer 30",
+   "description": "Design drainage and highway schemes for local authority clients.",
+   "relevant": false,
+   "skills": [],
+   "borderline": false
+  },
+  {
+   "id": 31,
+   "set": "B",
+   "title": "Data Engineer",
+   "company": "Example Employer 31",
+   "description": "Build data pipelines in Python and dbt on Snowflake.",
+   "relevant": false,
+   "skills": [
+    "Python",
+    "dbt",
+    "Snowflake"
+   ],
+   "borderline": false
+  }
+ ]
+}
