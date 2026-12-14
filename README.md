@@ -47,8 +47,8 @@ The same diagram as text, with notes: [docs/graph.md](docs/graph.md).
 Needs Python 3.11 or newer and [uv](https://docs.astral.sh/uv/).
 
 ```
-git clone <this repository>
-cd <folder>
+git clone https://github.com/chaitanyamedidar/talent-market-scout.git
+cd talent-market-scout
 uv sync --extra ui
 cp .env.example .env
 ```
