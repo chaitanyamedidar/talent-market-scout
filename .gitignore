@@ -1,0 +1,15 @@
+# secrets and local state
+.env
+*.sqlite
+*.sqlite-*
+.cache/
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# local assistant config and the assessment brief: never commit
+.claude/
+AGENTS.md
+*Assessment*.pdf
+.streamlit/secrets.toml

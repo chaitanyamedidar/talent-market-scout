@@ -1,0 +1,31 @@
+[project]
+name = "talent-market-scout"
+version = "0.1.0"
+description = "Human-in-the-loop LangGraph agent that turns a hiring request into an evidence-backed talent market brief."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph",
+    "langgraph-checkpoint-sqlite",
+    "langchain-core",
+    "langchain-anthropic",
+    "pydantic>=2",
+    "httpx",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+observability = ["langfuse"]
+ui = [
+    "streamlit>=1.68.0",
+]
+voice = [
+    "faster-whisper>=1.2.1",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
