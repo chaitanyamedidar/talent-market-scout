@@ -4,7 +4,7 @@ Only the first message can be spoken; the answer is shown as editable text
 before anything runs, so a mis-heard word is corrected by the user, not guessed
 at by the agent. Audio is transcribed on this machine and is never stored.
 
-Needs the optional ``voice`` extra (``uv sync --extra voice``). Without it,
+Needs ``faster-whisper``, which is in the standard install. Without it,
 ``available()`` is False and the UI simply does not show the microphone.
 """
 

@@ -48,7 +48,7 @@ Needs Python 3.11 or newer and [uv](https://docs.astral.sh/uv/).
 ```
 git clone https://github.com/chaitanyamedidar/talent-market-scout.git
 cd talent-market-scout
-uv sync --extra ui
+uv sync
 cp .env.example .env
 ```
 
@@ -62,8 +62,8 @@ Then fill in `.env`:
 | `JOOBLE_API_KEY` | Optional third source, United States only | jooble.org/api/about |
 | `LANGFUSE_*` | Optional tracing | cloud.langfuse.com |
 
-Optional extras: `uv sync --extra ui --extra observability --extra voice`
-(Langfuse tracing; a local Whisper model so the request can be spoken in the web UI).
+The standard install includes the web UI, PDF export and a local Whisper model so the
+request can be spoken. Optional: `uv sync --extra observability` adds Langfuse tracing.
 
 ## Run
 

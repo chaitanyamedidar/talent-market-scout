@@ -12,17 +12,19 @@ dependencies = [
     "pydantic>=2",
     "httpx",
     "python-dotenv",
+    # Web UI, PDF export and voice input. These are in the standard install
+    # because a host that installs from uv.lock (Streamlit Community Cloud)
+    # does not install optional extras.
+    "streamlit>=1.68.0",
+    "fpdf2>=2.9.0",
+    "faster-whisper>=1.2.1",
 ]
 
 [project.optional-dependencies]
 observability = ["langfuse"]
-ui = [
-    "fpdf2>=2.9.0",
-    "streamlit>=1.68.0",
-]
-voice = [
-    "faster-whisper>=1.2.1",
-]
+# Kept so that older setup commands (uv sync --extra ui) still work.
+ui = []
+voice = []
 
 [dependency-groups]
 dev = ["pytest"]

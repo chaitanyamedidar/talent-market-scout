@@ -2383,6 +2383,8 @@ name = "talent-market-scout"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "faster-whisper" },
+    { name = "fpdf2" },
     { name = "httpx" },
     { name = "langchain-anthropic" },
     { name = "langchain-core" },
@@ -2390,18 +2392,12 @@ dependencies = [
     { name = "langgraph-checkpoint-sqlite" },
     { name = "pydantic" },
     { name = "python-dotenv" },
+    { name = "streamlit" },
 ]
 
 [package.optional-dependencies]
 observability = [
     { name = "langfuse" },
-]
-ui = [
-    { name = "fpdf2" },
-    { name = "streamlit" },
-]
-voice = [
-    { name = "faster-whisper" },
 ]
 
 [package.dev-dependencies]
@@ -2411,8 +2407,8 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "faster-whisper", marker = "extra == 'voice'", specifier = ">=1.2.1" },
-    { name = "fpdf2", marker = "extra == 'ui'", specifier = ">=2.9.0" },
+    { name = "faster-whisper", specifier = ">=1.2.1" },
+    { name = "fpdf2", specifier = ">=2.9.0" },
     { name = "httpx" },
     { name = "langchain-anthropic" },
     { name = "langchain-core" },
@@ -2421,7 +2417,7 @@ requires-dist = [
     { name = "langgraph-checkpoint-sqlite" },
     { name = "pydantic", specifier = ">=2" },
     { name = "python-dotenv" },
-    { name = "streamlit", marker = "extra == 'ui'", specifier = ">=1.68.0" },
+    { name = "streamlit", specifier = ">=1.68.0" },
 ]
 provides-extras = ["observability", "ui", "voice"]
 

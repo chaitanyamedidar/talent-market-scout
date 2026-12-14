@@ -1,6 +1,6 @@
 """Render a MarketBrief as a PDF, for sharing with someone who will not open Markdown.
 
-Optional: needs ``fpdf2`` (part of the ``ui`` extra). Presentation only; every
+Needs ``fpdf2``, which is in the standard install. Presentation only; every
 value comes from the brief. The built-in PDF fonts cover Western European
 characters, so anything else in a third-party name is replaced with "?".
 """
