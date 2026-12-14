@@ -168,7 +168,7 @@ def screen_request(runner: Runner) -> None:
                     except Exception:  # unreadable audio: fall back to typing
                         heard = ""
                 if heard:
-                    st.session_state["request_text"] = heard
+                    st.session_state["request_text"] = heard[: settings.max_request_chars]
                 else:
                     st.warning("Nothing intelligible was heard. Please type the request.")
 
@@ -183,6 +183,7 @@ def screen_request(runner: Runner) -> None:
             key="request_text",
             placeholder="e.g. Data Analyst, Bangalore. Add anything that matters: level, key skills, currency.",
             height=90,
+            max_chars=settings.max_request_chars,
         )
         st.caption("Optional details. Leave them on Any, or type them in the request instead.")
         level_col, mode_col, currency_col = st.columns(3)

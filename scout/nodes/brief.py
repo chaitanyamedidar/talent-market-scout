@@ -210,15 +210,46 @@ def numbers_in(text: str) -> set[float]:
     return found
 
 
+def _third_party_names(payload: dict) -> list[str]:
+    """Every employer name, job title and skill in the facts, longest first."""
+    names: set[str] = set()
+
+    def walk(node) -> None:
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if key in ("name", "title", "skill") and isinstance(value, str):
+                    names.add(value)
+                else:
+                    walk(value)
+        elif isinstance(node, list):
+            for item in node:
+                walk(item)
+
+    walk({k: v for k, v in payload.items() if k != "title_variants_searched"})
+    return sorted((n for n in names if n.strip()), key=len, reverse=True)
+
+
 def check_prose(prose: dict, payload: dict, extra_sources: list[str]) -> list[str]:
-    """Return the numbers in the prose that do not appear anywhere in the facts."""
-    allowed = numbers_in(json.dumps(payload)) | ALWAYS_ALLOWED
+    """Return the numbers in the prose that do not appear anywhere in the facts.
+
+    Employer names, job titles and skills are third-party text, so a number
+    inside one of them ("pays 999,999") does not count as a fact. A name the
+    prose repeats word for word is removed before its numbers are read, so an
+    employer such as "Studio 71" is not reported.
+    """
+    names = _third_party_names(payload)
+    facts = json.dumps(payload)
+    for name in names:
+        facts = facts.replace(json.dumps(name)[1:-1], " ")
+    allowed = numbers_in(facts) | ALWAYS_ALLOWED
     for source in extra_sources:
         allowed |= numbers_in(source)
     text = " ".join(
         [prose.get("summary", ""), prose.get("outlook_reason", "")]
         + [i.get("statement", "") for i in prose.get("insights") or []]
     )
+    for name in names:
+        text = text.replace(name, " ")
     unknown = sorted(numbers_in(text) - allowed)
     return [f"{n:g}" for n in unknown]
 

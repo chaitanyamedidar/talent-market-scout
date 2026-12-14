@@ -12,7 +12,7 @@ import json
 
 from scout import llm
 from scout.prompts.texts import EXTRACT_SYSTEM
-from scout.schemas import ExtractionBatch
+from scout.schemas import ExtractionBatch, MAX_SKILL_CHARS
 
 
 def extract_batch(payload: dict) -> dict:
@@ -39,7 +39,7 @@ def extract_batch(payload: dict) -> dict:
         extractions.append(
             {
                 "key": posting["key"],
-                "skills": skills[:20],
+                "skills": [s[:MAX_SKILL_CHARS] for s in skills[:20]],
                 "seniority": item.seniority if item else "unknown",
                 "work_mode": item.work_mode if item else "unknown",
             }

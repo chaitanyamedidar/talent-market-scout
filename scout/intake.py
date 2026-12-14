@@ -9,6 +9,7 @@ CLI needs nothing new, and a request with no picks is unchanged.
 from __future__ import annotations
 
 from scout.analysis.salary import USD_PER_UNIT
+from scout.config import settings
 
 ANY = "Any"
 LEVELS = {
@@ -29,4 +30,6 @@ def compose_request(text: str, level: str = ANY, work_mode: str = ANY, currency:
         details.append(f"Work mode: {work_mode}.")
     if currency in CURRENCIES:
         details.append(f"Show salaries in {currency}.")
-    return " ".join([text.strip(), *details]).strip()
+    # Keep the whole request inside the length cap without losing the picked details.
+    room = max(settings.max_request_chars - sum(len(d) + 1 for d in details), 0)
+    return " ".join([text.strip()[:room], *details]).strip()

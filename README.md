@@ -84,7 +84,7 @@ uv run python cli.py "Engineer, Texas" --save samples/my_run   # write brief.jso
 uv run python cli.py --recover <run id>                        # continue a run that crashed
 ```
 
-A run takes about one minute. At a question, type an option number, your own
+A run takes about 40 seconds of agent time (measured: median 40.5 s, 95th percentile 66 s over 10 runs). At a question, type an option number, your own
 words, or press Enter to skip.
 
 Tests (offline, with a fake model and fake job sources) and the evaluation (live, uses the model):
@@ -106,32 +106,41 @@ uv run python evals/run_eval.py
 
 ## Evaluation
 
-`evals/labelled_postings.json` holds 32 hand-labelled postings (two roles, including near-miss titles).
-Result with Claude Haiku on prompt version 2026-12-12.6:
+Full detail, including what has not been evaluated yet, is in [docs/evaluation.md](docs/evaluation.md).
 
-| | Precision | Recall | F1 |
+| What | Result | n | Script |
 |---|---|---|---|
-| Relevance screening, model | 0.93 | 0.93 | 0.93 |
-| Baseline: keyword match on the title | 0.48 | 1.00 | 0.65 |
-| Skill extraction, model | 1.00 | 0.98 | |
+| Relevance screening (Claude Haiku) | F1 0.90, against 0.65 for a keyword baseline; 1.00 on clear cases | 32 postings | `evals/run_eval.py` |
+| Skill extraction | precision 1.00, recall 1.00 | 61 skills | `evals/run_eval.py` |
+| Request parsing and the decision to pause | 16 of 16 requests, 13 of 13 pause decisions | 16 requests | `evals/parse_check.py` |
+| Prompt injection | 5 of 5 planted instructions had no effect, 3 runs each | 5 cases | `evals/injection.py` |
+| Latency, whole run | p50 40.5 s, p95 65.8 s | 10 runs | `evals/latency.py` |
 
-Both screening errors were on postings labelled as borderline, and three repeat runs gave
-identical verdicts. Read these numbers as indicative: the postings are synthetic (written
-and labelled by the author, so that no third-party posting text is republished here),
-and there are only 32 of them.
+Read these as indicative: the sets are small, hand-labelled by the author, and the labelled
+postings are synthetic so that no third-party posting text is republished here. All three
+screening errors were on postings labelled borderline.
+
+## Guardrails
+
+- **Untrusted text is labelled as data** in every prompt that sees the request, an answer or a posting.
+- **The model can only fill schemas**, and never writes a number, a confidence tag, the salary band or the outlook label; a number in its prose that is not in the statistics forces a redraft.
+- **The request is cut at 1,000 characters** before it reaches a model.
+- **Employer names, titles and skills are cut to label length** when a posting is normalised, and a number inside one of them does not count as a fact.
+- **Third-party text is made inert before display**: links are removed and Markdown and HTML control characters replaced, in the Markdown and the PDF. `brief.json` keeps the raw text.
+- **The only tools are read-only job searches**, capped at 8 calls per attempt.
 
 ## Limitations
 
 - **Coverage depends on the sources.** Adzuna supports a fixed list of countries. A Jooble key covers one country. JobDataLake search results carry no full description, so its postings are judged on title, role category and listed skills.
 - **Results change between runs**, because the job sources return different postings minutes apart. The salary band can appear or disappear when the number of postings stating pay sits near the minimum of 5, which is common outside the United States.
-- **Pay data is thin in many markets.** In the Bangalore sample only 4 of 51 relevant postings state pay, so no band is given.
+- **Pay data is thin in many markets.** In the Bangalore sample only 3 of 41 relevant postings state pay, so no band is given.
 - **Duplicates across sources** are matched on title, company and city. The same job listed under a different title or company spelling is counted twice; this was not measured.
 - **Small samples give noisy skill rankings.** A skill named in a handful of postings can reach the top five.
 - **A request with no usable location stops** with a message and produces no brief.
 - **City aliases are not expanded**: "Bangalore" does not also search "Bengaluru".
 - **Currency conversion uses fixed approximate rates**, and says so in the run notes.
 - **The outlook thresholds are not calibrated** against real time-to-fill data.
-- **Voice input** was tested on a generated audio file, not on a microphone recording in the browser.
+- **Voice input** was tested on generated audio and by hand on a microphone; no error rate was measured on accented or noisy speech.
 - **Screening verdicts are cached on disk** to keep repeat runs consistent, which also means a prompt change needs a new prompt version to take effect on postings already seen.
 
 ## Project layout

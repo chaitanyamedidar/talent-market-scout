@@ -42,6 +42,9 @@ class Settings:
     db_path: str = os.getenv("SCOUT_DB_PATH", "scout_checkpoints.sqlite")
     http_cache: bool = os.getenv("SCOUT_HTTP_CACHE", "0") == "1"
 
+    # Guardrail: a request longer than this is cut before it reaches a model.
+    max_request_chars: int = 1000
+
     # Clarification: one pause, never more than this many questions.
     max_questions: int = 3
     # Market size bands (total postings reported by the probe).

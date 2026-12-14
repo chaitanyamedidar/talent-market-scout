@@ -8,24 +8,24 @@
       "max_select": 1,
       "options": [
         {
-          "label": "Software / Data",
+          "label": "Software / Data (about 30%)",
           "value": "software engineer"
         },
         {
-          "label": "Electrical / Power",
+          "label": "IT / Security (about 20%)",
+          "value": "security engineer"
+        },
+        {
+          "label": "Electrical / Hardware (about 20%)",
           "value": "electrical engineer"
         },
         {
-          "label": "Mechanical / Manufacturing",
+          "label": "Mechanical / Manufacturing (about 15%)",
           "value": "mechanical engineer"
         },
         {
-          "label": "Civil / Construction",
+          "label": "Civil / Construction (about 10%)",
           "value": "civil engineer"
-        },
-        {
-          "label": "IT Security",
-          "value": "security engineer"
         },
         {
           "label": "Any / not sure",
@@ -33,7 +33,7 @@
         }
       ],
       "recommended": null,
-      "reason": "Engineer covers very different disciplines, so this sets the whole search."
+      "reason": "Engineer covers very different disciplines, so this narrows the search to the right one."
     },
     {
       "slot": "location_scope",
@@ -42,7 +42,7 @@
       "max_select": 1,
       "options": [
         {
-          "label": "All of Texas",
+          "label": "Anywhere in Texas",
           "value": "Texas"
         },
         {
@@ -67,16 +67,16 @@
         }
       ],
       "recommended": null,
-      "reason": "Narrows results to the city or area you can actually hire in."
+      "reason": "Sets whether to search the whole state or focus on one hiring city."
     },
     {
       "slot": "specialisation",
-      "text": "Optional: any specialty? For example backend, controls, substation, quality or structural.",
+      "text": "Optional: any specialty? For example data, cloud, power systems, quality or controls.",
       "answer_type": "text",
       "max_select": 1,
       "options": [],
       "recommended": null,
-      "reason": "Focuses results on the specific kind of engineering work you need."
+      "reason": "Narrows results to the specific engineering niche you need."
     }
   ],
   "answers": [
@@ -92,7 +92,7 @@
     },
     {
       "slot": "specialisation",
-      "question": "Optional: any specialty? For example backend, controls, substation, quality or structural.",
+      "question": "Optional: any specialty? For example data, cloud, power systems, quality or controls.",
       "answer": "backend"
     }
   ]

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Literal, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 # The seven things worth asking about, in priority order. Each one controls a
 # specific lever in retrieval or screening (see nodes/detect_gaps.py).
@@ -45,6 +45,8 @@ SLOT_STRENGTH: dict[str, str] = {
     "domain": "soft",
     "work_mode": "soft",
 }
+
+MAX_TITLE_CHARS, MAX_NAME_CHARS, MAX_SKILL_CHARS = 120, 60, 40  # third-party labels
 
 ANY_VALUE = "any"  # the machine value of the "Any / not sure" option
 
@@ -174,6 +176,24 @@ class Posting(BaseModel):
     skills: list[str] = Field(
         default_factory=list, description="Required skills as structured by the source, if it provides them."
     )
+
+    # Guardrail: these three are shown to models and to the reader as short
+    # labels. A source could return a paragraph in any of them (by accident, or
+    # as an attempt to steer a model), so they are cut to label length here,
+    # once, for every source.
+    @field_validator("title", "company", mode="before")
+    @classmethod
+    def _label(cls, value, info):
+        if not isinstance(value, str):
+            return value
+        return " ".join(value.split())[: MAX_TITLE_CHARS if info.field_name == "title" else MAX_NAME_CHARS]
+
+    @field_validator("skills", mode="before")
+    @classmethod
+    def _skill_labels(cls, value):
+        if not isinstance(value, list):
+            return value
+        return [" ".join(str(s).split())[:MAX_SKILL_CHARS] for s in value if str(s).strip()]
 
 
 # --- Screening and extraction (fast model, in batches) -----------------------

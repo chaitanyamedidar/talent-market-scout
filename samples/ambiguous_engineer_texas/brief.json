@@ -1,64 +1,64 @@
 {
-  "summary": "Austin has 102 relevant backend engineer postings from 63 employers, with half posted in the last 14 days, though Amazon alone holds 14 of them and the top 5 employers hold 30%. Among the 55 postings that state pay, the median is 175,000 USD a year and the middle 50% runs from 169,000 to 216,000 USD. Employers most often ask for Python, Java and AWS, and with many companies chasing the same profile, pay and ad quality will decide how well the role competes.",
+  "summary": "The analysis covers 99 relevant backend engineer postings from 56 employers in Austin, Texas, with 51% posted in the last 14 days, and Amazon alone accounts for 17 of them. Median advertised pay is 177,000 USD a year, with the middle 50% between 169,000 and 215,000 USD. Employers most often ask for Python, Java and AWS, and with many employers chasing the same profile, a competitive salary and a clear ad will matter.",
   "insights": [
     {
       "dimension": "Demand & volume",
-      "headline": "102 relevant postings from 63 employers",
-      "statement": "The 102 relevant postings were drawn from 133 fetched, and the largest single search reported 1,367 postings available. Many employers are hiring for similar roles, so the client is competing for the same candidates.",
+      "headline": "99 relevant postings from 56 employers",
+      "statement": "Of 133 postings fetched, 99 were relevant to this search, and the largest single search reported 1,367 postings available. That points to a large pool of competing demand in Austin.",
       "confidence": "High",
-      "confidence_reason": "Based on 102 postings with consistent data.",
-      "postings_count": 102
+      "confidence_reason": "Based on 99 postings with consistent data.",
+      "postings_count": 99
     },
     {
       "dimension": "Demand & volume",
-      "headline": "50% posted in the last 14 days",
-      "statement": "25% of postings went up in the last 7 days and the median posting age is 14 days. Hiring is ongoing, so competing ads are fresh.",
+      "headline": "51% posted in the last 14 days",
+      "statement": "25% were posted in the last 7 days and the median posting is 14 days old. Hiring is current, so candidates are likely seeing several comparable offers right now.",
       "confidence": "High",
-      "confidence_reason": "Based on 102 postings with consistent data.",
-      "postings_count": 102
+      "confidence_reason": "Based on 99 postings with consistent data.",
+      "postings_count": 99
     },
     {
       "dimension": "Demand & volume",
-      "headline": "Top 5 employers hold 30% of postings",
-      "statement": "Amazon has 14 postings (14%), followed by base-power and NVIDIA with 5 each, Braze with 4 and Apple Inc with 3. No other employer is close to Amazon, so the market is spread across many smaller employers.",
+      "headline": "Top 5 employers hold 34% of postings",
+      "statement": "Amazon has 17 postings, base-power and NVIDIA have 5 each, Braze has 4 and Apple Inc has 3. One large employer stands out, but most demand is spread across many other companies.",
       "confidence": "High",
-      "confidence_reason": "Based on 102 postings with consistent data.",
-      "postings_count": 102
+      "confidence_reason": "Based on 99 postings with consistent data.",
+      "postings_count": 99
     },
     {
       "dimension": "Compensation",
-      "headline": "Median pay 175,000 USD a year",
-      "statement": "The middle 50% of stated pay runs from 169,000 to 216,000 USD a year, based on 55 postings. An offer near or above 175,000 USD would be in line with the market.",
+      "headline": "Median pay 177,000 USD a year",
+      "statement": "The middle 50% of stated pay runs from 169,000 to 215,000 USD a year, based on 58 postings with stated pay. An offer near or above the 177,000 USD median keeps the role competitive.",
       "confidence": "High",
-      "confidence_reason": "Based on 55 postings with consistent data.",
-      "postings_count": 55
+      "confidence_reason": "Based on 58 postings with consistent data.",
+      "postings_count": 58
     },
     {
       "dimension": "Compensation",
-      "headline": "54% of postings state pay",
-      "statement": "55 postings state pay, 7 carry only a source estimate and 40 give no pay at all. Stating a salary range in the ad would put the client ahead of many competitors.",
+      "headline": "59% of postings state pay",
+      "statement": "58 postings state pay, 7 have only a source estimate and 34 give no pay at all. Stating a salary range in the ad would set it apart from the 34 that give none.",
       "confidence": "High",
-      "confidence_reason": "Based on 102 postings with consistent data.",
-      "postings_count": 102
+      "confidence_reason": "Based on 99 postings with consistent data.",
+      "postings_count": 99
     },
     {
       "dimension": "Skills",
       "headline": "Most requested: Python, Java, AWS",
-      "statement": "Python appears in 35 postings (46%), Java in 29 (38%) and AWS in 24 (32%), followed by AI at 28%. These figures come from the 76 postings that name any skill, and the backend skill the client specified was excluded from the ranking.",
+      "statement": "Python appears in 45% of the 80 postings that name skills, Java in 38% and AWS in 29%, followed by AI and C++ at 28% each. Backend was part of the search, so it is left out of this ranking. Listing Python, Java and AWS first matches what most employers ask for.",
       "confidence": "High",
-      "confidence_reason": "Based on 76 postings with consistent data.",
-      "postings_count": 76
+      "confidence_reason": "Based on 80 postings with consistent data.",
+      "postings_count": 80
     }
   ],
   "recommendations": {
     "job_title": "Software Engineer",
     "salary_band": {
       "low": 169000.0,
-      "high": 216000.0,
+      "high": 215000.0,
       "currency": "USD",
       "period": "year"
     },
-    "salary_note": "The middle 50% of 55 postings that state pay.",
+    "salary_note": "The middle 50% of 58 postings that state pay.",
     "top_skills": [
       "Python",
       "Java",
@@ -69,7 +69,7 @@
   },
   "hiring_outlook": {
     "label": "Competitive",
-    "reason": "The market is competitive because 63 employers are hiring and the largest single search reported 1,367 postings, so many are chasing the same profile."
+    "reason": "Competitive fits because 56 different employers are hiring and the largest single search reported 1,367 postings, so many employers are after the same profile."
   },
   "run_notes": {
     "interpretation": "Searching for: backend Engineer (Software) roles in Austin, Texas.",
@@ -83,13 +83,13 @@
         "answer": "Austin"
       },
       {
-        "question": "Optional: any specialty? For example backend, controls, substation, quality or structural.",
+        "question": "Optional: any specialty? For example data, cloud, power systems, quality or controls.",
         "answer": "backend"
       }
     ],
     "postings_fetched": 133,
-    "postings_relevant": 102,
-    "postings_analysed": 102,
+    "postings_relevant": 99,
+    "postings_analysed": 99,
     "sources": {
       "adzuna": {
         "calls": 1,

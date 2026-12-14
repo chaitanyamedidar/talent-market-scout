@@ -1,77 +1,77 @@
 {
-  "summary": "Bangalore shows 47 relevant Data Analyst postings from 41 employers, with 68% posted in the last 14 days, and no employer dominates: the top five hold 23%, led by Eurofins GSC IT DC with 3 postings. Only 2 postings state pay, so there is too little data to give a median or a range. Power BI and SQL lead requests at 5 postings each, so a candidate with those skills fits most of what employers ask for, and the thin competition is in the client's favour.",
+  "summary": "Bangalore shows 41 relevant Data Analyst postings from 35 employers, 71% of them posted in the last 14 days, and no employer dominates: the top five hold 27%, led by Eurofins GSC IT DC with 3 postings. Only 3 postings state pay, fewer than the 5 needed, so there is not enough data to give a pay range. Employers most often ask for Power BI and SQL, so a candidate with both fits the common profile, and with limited competition from other employers standard pay should be competitive.",
   "insights": [
     {
       "dimension": "Demand & volume",
-      "headline": "47 relevant postings from 41 employers",
-      "statement": "The analysis covers 47 relevant postings out of 94 fetched, and the largest single search reported 61 postings as available. That points to a modest market, not a crowded one.",
+      "headline": "41 relevant postings from 35 employers",
+      "statement": "The analysis drew on 41 relevant postings out of 94 fetched, and the largest single search reported 61 postings as available. That is a modest volume spread across many employers.",
       "confidence": "Medium",
-      "confidence_reason": "Based on 47 postings; share with a caveat.",
-      "postings_count": 47
+      "confidence_reason": "Based on 41 postings; share with a caveat.",
+      "postings_count": 41
     },
     {
       "dimension": "Demand & volume",
-      "headline": "68% posted in the last 14 days",
-      "statement": "34% of postings went up in the last 7 days and the median posting is 11 days old. Demand is current, so candidates are likely being approached now.",
+      "headline": "71% posted in the last 14 days",
+      "statement": "37% were posted in the last 7 days and the median posting is 10 days old. Demand is current, so competing adverts are fresh.",
       "confidence": "Medium",
-      "confidence_reason": "Based on 47 postings; share with a caveat.",
-      "postings_count": 47
+      "confidence_reason": "Based on 41 postings; share with a caveat.",
+      "postings_count": 41
     },
     {
       "dimension": "Demand & volume",
-      "headline": "Top 5 employers hold 23% of postings",
-      "statement": "Eurofins GSC IT DC has 3 postings, while Target, Smiths Detection, Euromonitor and Ecolab have 2 each. No single employer takes a large share, so the client is not competing with one dominant hirer.",
+      "headline": "Top 5 employers hold 27% of postings",
+      "statement": "Eurofins GSC IT DC has 3 postings, while Target, Smiths Detection, Euromonitor and Ecolab have 2 each. No single employer dominates, so the client is not competing against one large hirer.",
       "confidence": "Medium",
-      "confidence_reason": "Based on 47 postings; share with a caveat.",
-      "postings_count": 47
+      "confidence_reason": "Based on 41 postings; share with a caveat.",
+      "postings_count": 41
     },
     {
       "dimension": "Compensation",
       "headline": "Not enough pay data for a range",
-      "statement": "Only 2 postings state pay, and at least 5 are needed for a range. No salary benchmark can be given from these postings.",
+      "statement": "Only 3 postings state pay, and at least 5 are needed to give a range. No pay range can be given for this role and location from this data.",
       "confidence": "Low",
-      "confidence_reason": "Based on only 2 postings; directional only.",
-      "postings_count": 2
+      "confidence_reason": "Based on only 3 postings; directional only.",
+      "postings_count": 3
     },
     {
       "dimension": "Compensation",
-      "headline": "4% of postings state pay",
-      "statement": "45 of the 47 postings give no pay, and none carry only a source estimate. Stating a salary in the advert would be unusual here, so the client should confirm market pay by other means.",
+      "headline": "7% of postings state pay",
+      "statement": "Of 41 postings, 3 state pay, none carry only a source estimate, and 38 give no pay. Stating a salary would be uncommon among competing adverts.",
       "confidence": "Medium",
-      "confidence_reason": "Based on 47 postings; share with a caveat.",
-      "postings_count": 47
+      "confidence_reason": "Based on 41 postings; share with a caveat.",
+      "postings_count": 41
     },
     {
       "dimension": "Skills",
-      "headline": "Most requested: Power BI, SQL, AI",
-      "statement": "Power BI and SQL each appear in 5 postings (29%), followed by AI and Business Intelligence at 3 each. Only 17 postings name any skill, so this is a partial picture, but it suggests listing Power BI and SQL first.",
-      "confidence": "Medium",
-      "confidence_reason": "Based on 17 postings; share with a caveat.",
-      "postings_count": 17
+      "headline": "Most requested: Power BI, SQL, Data Warehousing",
+      "statement": "Power BI and SQL each appear in 5 of the 12 postings that name any skill, followed by Data Warehousing, ETL, Power Automate and Python at 2 each. Skills are named in only a minority of postings, so this is a limited guide.",
+      "confidence": "Low",
+      "confidence_reason": "Based on only 12 postings; directional only.",
+      "postings_count": 12
     }
   ],
   "recommendations": {
     "job_title": "Data Analyst",
     "salary_band": null,
-    "salary_note": "Not enough data: the number of relevant postings that state pay is 2 (at least 5 are needed for a range).",
+    "salary_note": "Not enough data: the number of relevant postings that state pay is 3 (at least 5 are needed for a range).",
     "top_skills": [
       "Power BI",
       "SQL",
-      "AI",
-      "Business Intelligence",
-      "Data Analytics"
+      "Data Warehousing",
+      "ETL",
+      "Power Automate"
     ]
   },
   "hiring_outlook": {
     "label": "Favourable",
-    "reason": "Favourable because posting volume is modest and 41 different employers are hiring, so competition for this profile is limited and standard pay should be competitive."
+    "reason": "Favourable because posting volume is modest and 35 different employers are hiring, so competition for this profile is limited."
   },
   "run_notes": {
     "interpretation": "Searching for: Data Analyst (data analysis) roles in Bangalore.",
     "questions_asked": [],
     "postings_fetched": 94,
-    "postings_relevant": 47,
-    "postings_analysed": 47,
+    "postings_relevant": 41,
+    "postings_analysed": 41,
     "sources": {
       "adzuna": {
         "calls": 4,

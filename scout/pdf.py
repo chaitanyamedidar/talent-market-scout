@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import importlib.util
 
-from scout.render import NUMBER, demand_text, salary_band_text
+from scout.render import NUMBER, demand_text, salary_band_text, sanitised
 from scout.schemas import MarketBrief
 
 COLOURS = {  # RGB
@@ -40,6 +40,7 @@ def _bold_figures(text: str) -> str:
 def brief_to_pdf(brief: MarketBrief, request: dict, plan: dict) -> bytes:
     from fpdf import FPDF
 
+    brief = sanitised(brief)  # no live links or markup from third-party names
     notes, rec, outlook = brief.run_notes, brief.recommendations, brief.hiring_outlook
     pdf = FPDF(format="A4")
     pdf.set_auto_page_break(auto=True, margin=16)

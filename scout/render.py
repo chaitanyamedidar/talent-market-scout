@@ -24,6 +24,23 @@ NUMBER = re.compile(
 )
 
 
+URL = re.compile(r"(?:https?://|www\.)\S+", re.IGNORECASE)
+MARKUP = str.maketrans({"[": "(", "]": ")", "<": "", ">": "", "`": "'", "|": "/", "\n": " ", "\r": " "})
+
+
+def plain(text: str) -> str:
+    """Guardrail: make third-party text inert before it is shown as Markdown.
+
+    Employer names, job titles and skills come from job postings, and they reach
+    the brief both directly and inside sentences the model wrote. A name such as
+    "[Apply here](http://...)" would otherwise render as a live link or an image.
+    Links are removed and the characters that build links, images, HTML, code
+    spans and table cells are replaced. Ordinary names (C++, C#, Node.js, AT&T)
+    are unchanged.
+    """
+    return URL.sub("(link removed)", text or "").translate(MARKUP).replace("**", "").replace("__", "")
+
+
 def _money(value: float, currency: str) -> str:
     return f"{currency} {value:,.0f}"
 
@@ -45,11 +62,30 @@ def demand_text(brief: MarketBrief) -> str:
     return first.headline if first else f"{brief.run_notes.postings_relevant} relevant postings"
 
 
+def sanitised(brief: MarketBrief) -> MarketBrief:
+    """A copy of the brief with every free-text field passed through ``plain``."""
+    safe = brief.model_copy(deep=True)
+    safe.summary = plain(safe.summary)
+    safe.hiring_outlook.reason = plain(safe.hiring_outlook.reason)
+    for insight in safe.insights:
+        insight.headline, insight.statement = plain(insight.headline), plain(insight.statement)
+    rec, notes = safe.recommendations, safe.run_notes
+    rec.job_title, rec.salary_note = plain(rec.job_title), plain(rec.salary_note)
+    rec.top_skills = [plain(skill) for skill in rec.top_skills]
+    notes.interpretation = plain(notes.interpretation)
+    notes.assumptions = [plain(a) for a in notes.assumptions]
+    notes.issues = [plain(i) for i in notes.issues]
+    for qa in notes.questions_asked:
+        qa.question, qa.answer = plain(qa.question), plain(qa.answer)
+    return safe
+
+
 def _badge(text: str, colour: str, rich: bool) -> str:
     return f":{colour}-badge[{text}]" if rich else f"**{text}**"
 
 
 def brief_to_markdown(brief: MarketBrief, request: dict, plan: dict, rich: bool = False) -> str:
+    brief = sanitised(brief)
     notes, rec, outlook = brief.run_notes, brief.recommendations, brief.hiring_outlook
     searched = plan.get("location") or f"the whole country ({plan.get('country_code', '').upper()})"
     requested = request.get("location") or searched
@@ -82,7 +118,7 @@ def brief_to_markdown(brief: MarketBrief, request: dict, plan: dict, rich: bool 
         if insight.dimension != dimension:
             dimension = insight.dimension
             lines += ["", f"### {dimension}", ""]
-        statement = insight.statement.replace("\n", " ")
+        statement = insight.statement
         headline = f"**{insight.headline}.** " if insight.headline else ""
         tag = _badge(f"{insight.confidence} confidence", CONFIDENCE_COLOUR[insight.confidence], rich)
         lines.append(f"- {headline}{statement}  ")
