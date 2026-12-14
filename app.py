@@ -146,25 +146,34 @@ def run_pending(runner: Runner, thread_id: str, pending: tuple) -> None:
 
 # --- Screens ---------------------------------------------------------------------
 
+def discard_recording() -> None:
+    """Drop the current recording and what was heard, leaving an empty recorder."""
+    st.session_state["voice_take"] = st.session_state.get("voice_take", 0) + 1
+    st.session_state.pop("last_clip", None)
+    st.session_state["request_text"] = ""
+
+
 def screen_request(runner: Runner) -> None:
     st.write("Describe the role you are hiring for. A role and a location are enough.")
 
     if voice.available():
         warm_up_voice()
-        audio = st.audio_input("Or say it (transcribed on this machine)")
+        # A new key gives an empty recorder: the only way to clear this widget.
+        take = st.session_state.setdefault("voice_take", 0)
+        audio = st.audio_input("Or say it (transcribed on this machine)", key=f"voice_{take}")
         if audio is not None:
             clip = audio.getvalue()
             is_new = st.session_state.get("last_clip") != hash(clip)
-            again = st.button(
-                "Transcribe again",
-                help="Runs the same recording through a larger model: slower, and usually "
-                "better with accents, noise and unusual names. To re-record, use the microphone again.",
+            st.button(
+                "Record again",
+                on_click=discard_recording,
+                help="Discards this recording and its transcript, so you can say the request again.",
             )
-            if is_new or again:
+            if is_new:
                 st.session_state["last_clip"] = hash(clip)
-                with st.spinner("Transcribing more carefully…" if again else "Transcribing…"):
+                with st.spinner("Transcribing…"):
                     try:
-                        heard = voice.transcribe(clip, accurate=again)
+                        heard = voice.transcribe(clip)
                     except Exception:  # unreadable audio: fall back to typing
                         heard = ""
                 if heard:
