@@ -1,0 +1,99 @@
+{
+  "request": "Engineer, Texas",
+  "questions_shown": [
+    {
+      "slot": "role_family",
+      "text": "Which kind of engineer are you hiring?",
+      "answer_type": "single",
+      "max_select": 1,
+      "options": [
+        {
+          "label": "Software / IT",
+          "value": "software engineer"
+        },
+        {
+          "label": "Electrical / Hardware",
+          "value": "electrical engineer"
+        },
+        {
+          "label": "Mechanical / Manufacturing",
+          "value": "mechanical engineer"
+        },
+        {
+          "label": "Civil / Structural / Project",
+          "value": "civil engineer"
+        },
+        {
+          "label": "Sales / Customer Engineering",
+          "value": "sales engineer"
+        },
+        {
+          "label": "Any / not sure",
+          "value": "any"
+        }
+      ],
+      "recommended": null,
+      "reason": "'Engineer' spans very different disciplines with separate talent pools and pay."
+    },
+    {
+      "slot": "location_scope",
+      "text": "Where in Texas should the engineer be based?",
+      "answer_type": "single",
+      "max_select": 1,
+      "options": [
+        {
+          "label": "All of Texas",
+          "value": "Texas"
+        },
+        {
+          "label": "Austin",
+          "value": "Austin, Texas"
+        },
+        {
+          "label": "Dallas-Fort Worth",
+          "value": "Dallas, Texas"
+        },
+        {
+          "label": "Houston",
+          "value": "Houston, Texas"
+        },
+        {
+          "label": "San Antonio",
+          "value": "San Antonio, Texas"
+        },
+        {
+          "label": "Any / not sure",
+          "value": "any"
+        }
+      ],
+      "recommended": null,
+      "reason": "Narrows the search to the metro areas you can actually hire in."
+    },
+    {
+      "slot": "specialisation",
+      "text": "Optional: any specialisation? For example power systems, network security, or structural design.",
+      "answer_type": "text",
+      "max_select": 1,
+      "options": [],
+      "recommended": null,
+      "reason": "Focuses results on the specific engineering niche you need."
+    }
+  ],
+  "answers": [
+    {
+      "slot": "role_family",
+      "question": "Which kind of engineer are you hiring?",
+      "answer": "Software"
+    },
+    {
+      "slot": "location_scope",
+      "question": "Where in Texas should the engineer be based?",
+      "answer": "Austin"
+    },
+    {
+      "slot": "specialisation",
+      "question": "Optional: any specialisation? For example power systems, network security, or structural design.",
+      "answer": "backend"
+    }
+  ]
+}

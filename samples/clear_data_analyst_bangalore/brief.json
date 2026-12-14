@@ -1,0 +1,85 @@
+{
+  "summary": "Bangalore shows moderate demand for Data Analysts, with 51 relevant postings analysed from 45 distinct employers, and 71% of them posted in the last 14 days. Pay is rarely disclosed, so there is not enough data to give a salary range. Where skills are named, employers most often ask for SQL and Power BI.",
+  "insights": [
+    {
+      "dimension": "Demand & volume",
+      "statement": "51 relevant postings were analysed from 98 fetched, spread across 45 distinct employers. The largest single search reported 63 postings as available.",
+      "confidence": "High",
+      "confidence_reason": "Based on 51 postings with consistent data.",
+      "postings_count": 51
+    },
+    {
+      "dimension": "Demand & volume",
+      "statement": "Hiring is recent: 29% of postings went up in the last 7 days and 71% in the last 14 days. The median posting is 9 days old.",
+      "confidence": "High",
+      "confidence_reason": "Based on 51 postings with consistent data.",
+      "postings_count": 51
+    },
+    {
+      "dimension": "Demand & volume",
+      "statement": "No employer dominates. The top employer, Eurofins GSC IT DC, has 3 postings (6%), and the top 5 employers together account for 22% of postings.",
+      "confidence": "High",
+      "confidence_reason": "Based on 51 postings with consistent data.",
+      "postings_count": 51
+    },
+    {
+      "dimension": "Compensation",
+      "statement": "There is not enough data for a pay range: only 4 postings state pay and at least 5 are needed.",
+      "confidence": "Low",
+      "confidence_reason": "Based on only 4 postings; directional only.",
+      "postings_count": 4
+    },
+    {
+      "dimension": "Compensation",
+      "statement": "Only 8% of postings state pay (4 of 51), and 47 give no pay at all. None rely on a source estimate.",
+      "confidence": "High",
+      "confidence_reason": "Based on 51 postings with consistent data.",
+      "postings_count": 51
+    },
+    {
+      "dimension": "Skills",
+      "statement": "SQL leads, named in 5 of the 15 postings that list skills (33%), followed by Power BI at 27% (4 postings). Clinical Data Analysis, ETL, Power Automate and Python each appear in 2 postings (13%).",
+      "confidence": "Medium",
+      "confidence_reason": "Based on 15 postings; share with a caveat.",
+      "postings_count": 15
+    }
+  ],
+  "recommendations": {
+    "job_title": "Data Analyst",
+    "salary_band": null,
+    "salary_note": "Not enough data: the number of relevant postings that state pay is 4 (at least 5 are needed for a range).",
+    "top_skills": [
+      "SQL",
+      "Power BI",
+      "Clinical Data Analysis",
+      "ETL",
+      "Power Automate"
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Favourable",
+    "reason": "Favourable because posting volume is modest, with 63 postings reported by the largest single search, and 45 different employers are hiring, so competition for candidates is limited."
+  },
+  "run_notes": {
+    "interpretation": "Searching for: Data Analyst (data analysis) roles in Bangalore.",
+    "questions_asked": [],
+    "postings_fetched": 98,
+    "postings_relevant": 51,
+    "postings_analysed": 51,
+    "sources": {
+      "adzuna": {
+        "calls": 3,
+        "postings": 90,
+        "errors": []
+      },
+      "jobdatalake": {
+        "calls": 2,
+        "postings": 8,
+        "errors": []
+      }
+    },
+    "search_retries_used": 0,
+    "assumptions": [],
+    "issues": []
+  }
+}
