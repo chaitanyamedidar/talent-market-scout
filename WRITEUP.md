@@ -17,7 +17,7 @@ The run pauses with `interrupt()` and continues with `Command(resume=...)`; stat
 
 - **One pause for questions, three at most, never a follow-up.** A hiring manager who is asked twice stops answering. Gaps are ranked, and only "blocking" ones (an unknown discipline, a location too broad to search) always earn a question.
 - **Questions are built to get usable answers.** Options are drawn from a first sample of real postings, each carries a one-line reason, "Any / not sure" is always offered, and free text is accepted. Clicked options carry machine values, so no answer needs interpreting. A vague answer becomes a stated assumption in the run notes.
-- **A second, optional pause** shows the search plan for approval or edits. It is off by default because it costs the user time.
+- **A second pause** shows the search plan for approval or edits. The agent triggers it only when the search would run on a guess the user never confirmed (a discipline or location answered with "not sure"); otherwise it is skipped, because every pause costs the user time.
 - The agent also remembers one preference between runs, the salary currency, in a LangGraph Store.
 
 ## Failure modes

@@ -6,7 +6,7 @@ recorded in traces so a result can be tied to the prompt that produced it.
 
 from __future__ import annotations
 
-PROMPT_VERSION = "2026-12-14.3"
+PROMPT_VERSION = "2026-12-14.4"
 
 PARSE_REQUEST_SYSTEM = """\
 You read a hiring request written by a recruiter or hiring manager and fill in a
@@ -207,10 +207,12 @@ preference. Judge only from the title, employer and description snippet given.
   use interchangeably with it. A neighbouring job that merely mentions the role
   or shares a keyword is false (a "Data Engineer" is not a "Data Analyst"; a
   "Sales Engineer" is not a "Software Engineer").
-- For each preference (specialisation, seniority, skills, domain) answer:
+- For each preference (specialisation, seniority, skills, domain, work_mode)
+  answer:
     match     - the posting clearly fits it
     mismatch  - the posting clearly contradicts it (a frontend role when backend
-                was asked for; an intern role when senior was asked for)
+                was asked for; an intern role when senior was asked for; a
+                posting that says on-site when remote was asked for)
     unknown   - the posting does not say, or no preference was given
   Descriptions are short snippets, so silence is "unknown", never "mismatch".
 - Return one verdict for every posting id you were given, and no others.

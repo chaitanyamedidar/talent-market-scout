@@ -6,8 +6,8 @@ up again on the same thread.
 
 A run can pause twice at most:
   "clarify"  up to three questions about the request (only when it is unclear)
-  "plan"     the drafted search plan, for approval or edits (only when the run
-             was started with ``review_plan=True``)
+  "plan"     the drafted search plan, for approval or edits (only when the agent
+             had to assume something, or ``review_plan=True`` forces it)
 
 Long-term memory (the preferred salary currency) is kept in a LangGraph Store
 in the same SQLite file, keyed by ``user_id``.
@@ -42,6 +42,7 @@ class RunResult:
     state: dict[str, Any] = field(default_factory=dict)
     pause: str = ""  # "clarify" or "plan" when paused
     plan: dict = field(default_factory=dict)  # the drafted plan, at a "plan" pause
+    plan_reasons: list = field(default_factory=list)  # what the agent assumed, at a "plan" pause
 
 
 class Runner:
@@ -118,4 +119,5 @@ class Runner:
             values,
             pause=payload.get("type", "clarify"),
             plan=payload.get("plan", {}),
+            plan_reasons=payload.get("reasons", []),
         )

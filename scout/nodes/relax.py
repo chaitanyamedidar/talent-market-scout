@@ -3,7 +3,7 @@
 Runs at most twice. Preferences are loosened before the location is widened,
 because a wider location changes which market the brief describes.
 
-  attempt 1  stop filtering on domain, skills and seniority; drop the search
+  attempt 1  stop filtering on domain, skills, seniority and work mode; drop the search
              keywords; look back 90 days
   attempt 2  stop filtering on specialisation; widen the location one level
 
@@ -20,10 +20,10 @@ from langgraph.graph.message import REMOVE_ALL_MESSAGES
 from scout.config import settings
 from scout.state import ScoutState
 
-RELAX_ORDER = (("domain", "must_have_skills", "seniority"), ("specialisation",))
+RELAX_ORDER = (("domain", "must_have_skills", "seniority", "work_mode"), ("specialisation",))
 NAMES = {
     "domain": "industry", "must_have_skills": "must-have skills",
-    "seniority": "experience level", "specialisation": "specialisation",
+    "seniority": "experience level", "specialisation": "specialisation", "work_mode": "work mode",
 }
 
 

@@ -18,7 +18,7 @@ flowchart TD
     criteria -. no usable location .-> STOP([Stop with a message])
     criteria -. ok .-> plan[plan<br/>Sonnet: title variants and keywords]
 
-    plan -. review asked for .-> approve[/approve_plan<br/>PAUSE 2, optional: interrupt/]
+    plan -. something was assumed .-> approve[/approve_plan<br/>PAUSE 2, only if needed: interrupt/]
     plan -. default .-> fetch
     approve --> fetch
 

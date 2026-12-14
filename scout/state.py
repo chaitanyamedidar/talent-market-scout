@@ -78,7 +78,7 @@ class ScoutState(TypedDict, total=False):
 
     # --- Search ----------------------------------------------------------
     plan: dict  # SearchPlan
-    review_plan: bool  # set at the start of a run: pause to approve or edit the plan
+    review_plan: bool  # set at the start of a run: always pause on the plan (otherwise only when something was assumed)
     plan_review: str  # "approved as drafted" or "edited", when that pause was used
     messages: Annotated[list[AnyMessage], add_messages]  # fetch tool-calling chat
     postings: Annotated[dict[str, dict], merge_postings]  # dedupe key -> Posting

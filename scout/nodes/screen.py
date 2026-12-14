@@ -41,6 +41,7 @@ SOFT_FIELDS = {
     "seniority": "seniority",
     "must_have_skills": "skills",
     "domain": "domain",
+    "work_mode": "work_mode",
 }
 WORD = re.compile(r"[a-z0-9+#]+")
 VERDICT_DIR = Path(".cache") / "verdicts"
@@ -94,6 +95,7 @@ def _role_brief(state: ScoutState) -> str:
         ("seniority", "Seniority preference"),
         ("must_have_skills", "Skills preference"),
         ("domain", "Domain preference"),
+        ("work_mode", "Work mode preference"),
     ):
         lines.append(f"{label}: {', '.join(_values(criteria, slot)) or 'none given'}")
     return "\n".join(lines)
@@ -112,6 +114,7 @@ def _keyword_fallback(batch: list[dict], state: ScoutState) -> dict[str, dict]:
         verdicts[posting["key"]] = {
             "role_match": bool(wanted & words),
             "specialisation": "unknown", "seniority": "unknown", "skills": "unknown", "domain": "unknown",
+            "work_mode": "unknown",
             "by": "keyword",
         }
     return verdicts

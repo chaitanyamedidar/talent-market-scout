@@ -47,3 +47,23 @@ def test_pdf_export_handles_text_outside_the_built_in_font():
     brief = sample_brief()
     brief.recommendations.job_title = "Engineer \u2013 \u20b9 \u30c7\u30fc\u30bf **bold**"
     assert pdf.brief_to_pdf(brief, REQUEST, PLAN).startswith(b"%PDF")
+
+
+def test_picked_details_are_appended_and_any_changes_nothing():
+    from scout.intake import ANY, compose_request
+
+    assert compose_request(" Data Analyst, Bangalore ", ANY, ANY, ANY) == "Data Analyst, Bangalore"
+    assert compose_request("Data Analyst, Bangalore", "Senior (6+ years)", "remote", "INR") == (
+        "Data Analyst, Bangalore Level: senior (6+ years). Work mode: remote. Show salaries in INR."
+    )
+
+
+def test_a_stated_work_mode_drops_only_clear_mismatches():
+    from scout.nodes.build_criteria import stated_criteria
+    from scout.nodes.screen import is_relevant
+
+    criteria = stated_criteria({"role_family": "data analysis", "work_mode": "remote"})
+    assert criteria["work_mode"]["values"] == ["remote"]
+    assert not is_relevant({}, {"role_match": True, "work_mode": "mismatch"}, criteria, [])
+    assert is_relevant({}, {"role_match": True, "work_mode": "unknown"}, criteria, [])
+    assert is_relevant({}, {"role_match": True, "work_mode": "mismatch"}, criteria, ["work_mode"])

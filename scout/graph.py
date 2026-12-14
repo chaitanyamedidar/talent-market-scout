@@ -8,7 +8,7 @@
                                                               |
                                          (no location: END) --+--> plan
                                                                     |
-                                  approve_plan (pause 2, optional) -+
+                                  approve_plan (pause 2, if assumed) -+
                                                                     |
               +--------------------------------------------------------> fetch <-> run_tools
               |                                                              |
@@ -65,7 +65,7 @@ def build_graph(checkpointer=None, store=None):
     graph.add_node("build_criteria", build_criteria, retry_policy=MODEL_RETRY)
     # --- Gather postings --------------------------------------------------
     graph.add_node("plan", plan, retry_policy=MODEL_RETRY)
-    graph.add_node("approve_plan", approve_plan)  # optional second pause
+    graph.add_node("approve_plan", approve_plan)  # second pause, when something was assumed
     graph.add_node("fetch", fetch, retry_policy=MODEL_RETRY)
     graph.add_node("run_tools", run_tools)
     graph.add_node("screen", screen)

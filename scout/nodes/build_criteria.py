@@ -32,6 +32,7 @@ SLOT_NAMES = {
     "must_have_skills": "must-have skills",
     "employment_type": "employment type",
     "domain": "industry",
+    "work_mode": "work mode",
 }
 
 
@@ -69,7 +70,7 @@ def stated_criteria(request: dict) -> dict[str, dict]:
         and not request.get("location_is_ambiguous")
     ):
         criteria["location_scope"] = _criterion("location_scope", [request["location"]], "stated")
-    for slot in ("specialisation", "seniority", "employment_type", "domain"):
+    for slot in ("specialisation", "seniority", "employment_type", "domain", "work_mode"):
         if request.get(slot):
             criteria[slot] = _criterion(slot, [request[slot]], "stated")
     if request.get("must_have_skills"):
@@ -97,7 +98,7 @@ def interpretation_line(request: dict, criteria: dict[str, dict]) -> str:
     if first("must_have_skills"):
         line += f" requiring {first('must_have_skills')}"
     line += f" in {request.get('location') or 'an unknown location'}"
-    extras = [e for e in (first("employment_type"), first("domain")) if e]
+    extras = [e for e in (first("employment_type"), first("work_mode"), first("domain")) if e]
     if extras:
         line += f" ({'; '.join(extras)})"
     return line + "."
@@ -162,6 +163,12 @@ def build_criteria(state: ScoutState) -> dict:
                 "location_scope", [request["location"]], "assumed"
             )
             assumptions.append(f"The location was read as {request['location']}.")
+
+    if "work_mode" in criteria:
+        assumptions.append(
+            f"Work mode ({criteria['work_mode']['values'][0]}): postings that clearly state a different "
+            "arrangement were left out. Most postings do not say, and those were kept."
+        )
 
     fatal = None
     if not request.get("location") or not request.get("country_code"):

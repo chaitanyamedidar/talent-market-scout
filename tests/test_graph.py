@@ -72,16 +72,20 @@ def test_ambiguous_request_pauses_once_and_resumes_on_sqlite(fakes, tmp_path):
     assert [qa["answer"] for qa in asked] == ["Software", "Austin", "backend"]
 
 
-def test_vague_answers_become_assumptions_and_never_a_second_pause(fakes):
+def test_vague_answers_become_assumptions_and_the_plan_is_shown_not_more_questions(fakes):
     fakes["request"] = AMBIGUOUS
     runner = Runner(MemorySaver())
     paused = runner.start("Engineer, Texas", "t2")
-    done = runner.resume("t2", {
+    plan = runner.resume("t2", {
         "role_family": {"selected": ["any"], "text": ""},
         "location_scope": {"selected": [], "text": "not sure"},
         # specialisation left unanswered
     })
-    assert paused.status == "paused" and done.status == "done"
+    # The search would run on two guesses, so the agent shows the plan instead of asking again.
+    assert paused.pause == "clarify" and plan.pause == "plan" and not plan.questions
+    assert plan.plan_reasons == ["the discipline was assumed to be Engineer", "the location was assumed to be Texas"]
+    done = runner.approve_plan("t2")
+    assert done.status == "done"
     state = done.state
     assumptions = state["brief"]["run_notes"]["assumptions"]
     assert sum(a.startswith("No ") for a in assumptions) == 3  # one per unanswered question
@@ -257,8 +261,8 @@ def test_screening_verdicts_are_remembered_between_runs(fakes, monkeypatch, tmp_
 
 # --- Second pause: plan approval ----------------------------------------------
 
-def test_plan_pause_is_off_by_default_and_edits_are_applied_when_on(fakes):
-    assert run_clear(fakes).status == "done"  # no pause unless asked for
+def test_plan_pause_is_skipped_when_nothing_was_assumed_and_edits_apply_when_shown(fakes):
+    assert run_clear(fakes).status == "done"  # clear request: no pause of any kind
 
     runner = Runner(MemorySaver())
     paused = runner.start("Data Analyst, Bangalore", "p1", review_plan=True)
@@ -277,6 +281,15 @@ def test_plan_pause_is_off_by_default_and_edits_are_applied_when_on(fakes):
     assert plan["max_days_old"] == settings.relaxed_max_days_old and plan["country_code"] == "in"
     asked = done.state["brief"]["run_notes"]["questions_asked"]
     assert asked[-1]["answer"].startswith("Edited: job titles searched set to Data Analyst, BI Analyst")
+
+
+def test_clear_answers_skip_the_plan_pause(fakes):
+    fakes["request"] = AMBIGUOUS
+    runner = Runner(MemorySaver())
+    runner.start("Engineer, Texas", "p3")
+    done = runner.resume("p3", {"role_family": {"selected": ["software engineering"], "text": ""},
+                                "location_scope": {"selected": ["Austin, Texas"], "text": ""}})
+    assert done.status == "done" and not done.state.get("plan_review")
 
 
 def test_ambiguous_request_with_plan_review_pauses_twice_in_order(fakes):

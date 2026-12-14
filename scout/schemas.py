@@ -21,6 +21,7 @@ Slot = Literal[
     "must_have_skills",
     "employment_type",
     "domain",
+    "work_mode",  # a criterion when the user states it; never asked about
 ]
 
 SLOT_PRIORITY: list[str] = [
@@ -42,6 +43,7 @@ SLOT_STRENGTH: dict[str, str] = {
     "must_have_skills": "soft",
     "employment_type": "hard",
     "domain": "soft",
+    "work_mode": "soft",
 }
 
 ANY_VALUE = "any"  # the machine value of the "Any / not sure" option
@@ -186,6 +188,7 @@ class ScreenVerdict(BaseModel):
     seniority: MatchVerdict = "unknown"
     skills: MatchVerdict = "unknown"
     domain: MatchVerdict = "unknown"
+    work_mode: MatchVerdict = "unknown"
 
 
 class ScreenBatch(BaseModel):

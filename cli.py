@@ -3,7 +3,7 @@
     uv run python cli.py "Data Analyst, Bangalore"
     uv run python cli.py "Engineer, Texas"
     uv run python cli.py "Engineer, Texas" --save samples/ambiguous
-    uv run python cli.py "Engineer, Texas" --approve-plan   # also pause on the search plan
+    uv run python cli.py "Engineer, Texas" --approve-plan   # always pause on the search plan
     uv run python cli.py --recover <thread_id>      # continue a crashed run
 """
 
@@ -60,8 +60,10 @@ def ask(questions: list[dict]) -> dict:
     return answers
 
 
-def review_plan(plan: dict) -> dict:
+def review_plan(plan: dict, reasons: list | None = None) -> dict:
     """Show the drafted plan; return the user's edits (empty = approve as drafted)."""
+    if reasons:
+        print("\nPlease check the plan before the search runs: " + "; ".join(reasons) + ".")
     print("\nSearch plan:")
     print(f"  Job titles : {', '.join(plan['title_variants'])}")
     print(f"  Keywords   : {', '.join(plan.get('keywords') or []) or '(none)'}")
@@ -120,7 +122,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Talent Market Scout Agent")
     parser.add_argument("request", nargs="?", help='e.g. "Data Analyst, Bangalore"')
     parser.add_argument("--recover", metavar="THREAD_ID", help="continue a run from its last checkpoint")
-    parser.add_argument("--approve-plan", action="store_true", help="pause to approve or edit the search plan")
+    parser.add_argument("--approve-plan", action="store_true", help="always pause on the search plan (by default only when the agent assumed something)")
     parser.add_argument("--save", metavar="FOLDER", help="write brief.json, brief.md and questions.json here")
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args()
@@ -139,9 +141,9 @@ def main() -> int:
             return 1
         result = runner.start(request, review_plan=args.approve_plan)
 
-    while result.status == "paused":  # at most two pauses: questions, then the plan if asked for
+    while result.status == "paused":  # at most two pauses: questions, then the plan if something was assumed
         if result.pause == "plan":
-            result = runner.approve_plan(result.thread_id, review_plan(result.plan))
+            result = runner.approve_plan(result.thread_id, review_plan(result.plan, result.plan_reasons))
         else:
             result = runner.resume(result.thread_id, ask(result.questions))
     show(result)

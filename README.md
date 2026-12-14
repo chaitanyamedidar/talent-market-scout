@@ -11,7 +11,7 @@ against them; it never produces a figure itself.
 
 ## What it does
 
-1. **Reads the request** into a typed schema (role, location, and anything else given: level, skills, currency).
+1. **Reads the request** into a typed schema (role, location, and anything else given: level, work mode, skills, currency). The web UI also offers level, work mode and currency as optional pickers; a stated work mode leaves out only postings that clearly say otherwise.
 2. **Decides whether to ask.** Python code, not the model, checks what is unclear. If something is, the run pauses once with at most three questions, whose options come from a first sample of real postings. A clear request is not interrupted.
 3. **Plans and gathers.** A search plan (title variants, keywords, date range) is drafted, optionally shown for approval, then run against up to three job sources through tool calls. Postings are de-duplicated across sources.
 4. **Screens and broadens.** Each posting is judged for relevance. If too few are relevant the search is widened, at most twice, and the brief says so.
@@ -37,7 +37,7 @@ The same diagram as text, with notes: [docs/graph.md](docs/graph.md).
 | Jobs APIs as `@tool`, bound to the model | [scout/tools/](scout/tools), used in [scout/nodes/fetch.py](scout/nodes/fetch.py) |
 | Brief via Pydantic structured output | [scout/schemas.py](scout/schemas.py), [scout/nodes/brief.py](scout/nodes/brief.py) |
 | Web UI that handles the pause | [app.py](app.py) |
-| Second pause to approve or edit the plan | [scout/nodes/approve_plan.py](scout/nodes/approve_plan.py) |
+| Second pause to approve or edit the plan, shown only when the agent had to assume something | [scout/nodes/approve_plan.py](scout/nodes/approve_plan.py) |
 | Parallel batch analysis with `Send` | `route_after_screen` in [scout/nodes/screen.py](scout/nodes/screen.py) |
 | Retries and a fallback model on malformed output | [scout/llm.py](scout/llm.py) |
 | Memory in a LangGraph Store | preferred currency, [scout/nodes/preferences.py](scout/nodes/preferences.py) |
@@ -79,7 +79,7 @@ Command line:
 ```
 uv run python cli.py "Data Analyst, Bangalore"
 uv run python cli.py "Engineer, Texas"
-uv run python cli.py "Engineer, Texas" --approve-plan          # also pause on the search plan
+uv run python cli.py "Engineer, Texas" --approve-plan          # always pause on the search plan
 uv run python cli.py "Engineer, Texas" --save samples/my_run   # write brief.json, brief.md, brief.pdf, questions.json
 uv run python cli.py --recover <run id>                        # continue a run that crashed
 ```

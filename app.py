@@ -27,7 +27,7 @@ try:
 except Exception:  # no secrets file: running locally with .env
     pass
 
-from scout import pdf, voice  # noqa: E402
+from scout import intake, pdf, voice  # noqa: E402
 from scout.config import settings  # noqa: E402
 from scout.render import brief_to_markdown  # noqa: E402
 from scout.runner import Runner, RunResult  # noqa: E402
@@ -135,7 +135,7 @@ def queue(kind: str, *args) -> None:
 def run_pending(runner: Runner, thread_id: str, pending: tuple) -> None:
     kind, *args = pending
     if kind == "start":
-        run_with_progress(lambda on_step: runner.start(args[0], thread_id, args[1], on_step))
+        run_with_progress(lambda on_step: runner.start(args[0], thread_id, on_step=on_step))
     elif kind == "resume":
         run_with_progress(lambda on_step: runner.resume(thread_id, args[0], on_step))
     elif kind == "plan":
@@ -151,27 +151,26 @@ def screen_request(runner: Runner) -> None:
 
     if voice.available():
         warm_up_voice()
-        with st.expander("Or say it (transcribed on this machine)"):
-            audio = st.audio_input("Record your request")
-            if audio is not None:
-                clip = audio.getvalue()
-                is_new = st.session_state.get("last_clip") != hash(clip)
-                again = st.button(
-                    "Transcribe again",
-                    help="Runs the same recording through a larger model: slower, and usually "
-                    "better with accents, noise and unusual names. To re-record, use the microphone again.",
-                )
-                if is_new or again:
-                    st.session_state["last_clip"] = hash(clip)
-                    with st.spinner("Transcribing more carefully…" if again else "Transcribing…"):
-                        try:
-                            heard = voice.transcribe(clip, accurate=again)
-                        except Exception:  # unreadable audio: fall back to typing
-                            heard = ""
-                    if heard:
-                        st.session_state["request_text"] = heard
-                    else:
-                        st.warning("Nothing intelligible was heard. Please type the request.")
+        audio = st.audio_input("Or say it (transcribed on this machine)")
+        if audio is not None:
+            clip = audio.getvalue()
+            is_new = st.session_state.get("last_clip") != hash(clip)
+            again = st.button(
+                "Transcribe again",
+                help="Runs the same recording through a larger model: slower, and usually "
+                "better with accents, noise and unusual names. To re-record, use the microphone again.",
+            )
+            if is_new or again:
+                st.session_state["last_clip"] = hash(clip)
+                with st.spinner("Transcribing more carefully…" if again else "Transcribing…"):
+                    try:
+                        heard = voice.transcribe(clip, accurate=again)
+                    except Exception:  # unreadable audio: fall back to typing
+                        heard = ""
+                if heard:
+                    st.session_state["request_text"] = heard
+                else:
+                    st.warning("Nothing intelligible was heard. Please type the request.")
 
     columns = st.columns(len(EXAMPLES))
     for column, example in zip(columns, EXAMPLES):
@@ -185,9 +184,17 @@ def screen_request(runner: Runner) -> None:
             placeholder="e.g. Data Analyst, Bangalore. Add anything that matters: level, key skills, currency.",
             height=90,
         )
-        review_plan = st.checkbox(
-            "Let me review the search plan before the search runs",
-            help="Adds one more pause, where you can change the job titles searched and the date range.",
+        st.caption("Optional details. Leave them on Any, or type them in the request instead.")
+        level_col, mode_col, currency_col = st.columns(3)
+        level = level_col.selectbox("Level", [intake.ANY, *intake.LEVELS])
+        work_mode = mode_col.selectbox(
+            "Work mode", [intake.ANY, *intake.WORK_MODES],
+            help="Postings that clearly state a different arrangement are left out. "
+            "Most postings do not say, and those are kept.",
+        )
+        currency = currency_col.selectbox(
+            "Salary currency", [intake.ANY, *intake.CURRENCIES],
+            help="Any shows salaries in the local currency of the location.",
         )
         submitted = st.form_submit_button("Scout the market", type="primary")
 
@@ -196,7 +203,7 @@ def screen_request(runner: Runner) -> None:
             st.warning("Please enter a role and a location.")
             return
         st.session_state["thread_id"] = os.urandom(8).hex()
-        queue("start", text.strip(), review_plan)
+        queue("start", intake.compose_request(text, level, work_mode, currency))
 
 
 def screen_questions(runner: Runner, result: RunResult) -> None:
@@ -244,7 +251,12 @@ def screen_questions(runner: Runner, result: RunResult) -> None:
 
 def screen_plan(runner: Runner, result: RunResult) -> None:
     plan = result.plan
-    st.subheader("Search plan")
+    st.subheader("Check the search plan")
+    if result.plan_reasons:
+        st.warning(
+            "Some of this search rests on an assumption, so please check it before it runs: "
+            + "; ".join(result.plan_reasons) + "."
+        )
     if result.state.get("interpretation"):
         st.info(result.state["interpretation"])
     st.caption(

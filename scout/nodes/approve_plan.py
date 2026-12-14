@@ -1,8 +1,14 @@
-"""Node + router: the optional second pause, to approve or edit the search plan.
+"""Node + router: the second pause, to approve or edit the search plan.
 
-Off by default, because every pause costs the user time. When the run was
-started with ``review_plan`` set, the graph stops after the plan is drafted and
-shows it. The user can approve it as it is, or change the three things that
+The agent decides whether to stop here. Every pause costs the user time, so
+the plan is shown only when the search is about to run on a guess the user
+never confirmed: a criterion whose origin is "assumed" (a discipline or
+location the user answered with "any" / "not sure", or a location the agent
+had to place by its best reading). A clear request, or one whose questions
+were answered clearly, goes straight to the search. ``review_plan`` forces the
+pause (CLI ``--approve-plan``), for demos and for users who always want it.
+
+The user can approve the plan as it is, or change the three things that
 are a matter of judgement: the job titles searched, the keywords and how far
 back to look. Location, country and sources are not editable here: they were
 confirmed earlier or are set by which sources are configured.
@@ -23,9 +29,22 @@ MAX_TITLES = 6
 MAX_KEYWORDS = 3
 
 
+WHAT_WAS_ASSUMED = {"role_family": "the discipline", "location_scope": "the location"}
+
+
+def review_reasons(state: ScoutState) -> list[str]:
+    """Why the plan needs the user's eye: one line per criterion the agent guessed."""
+    reasons = []
+    for slot, criterion in (state.get("criteria") or {}).items():
+        if criterion.get("origin") == "assumed":
+            what = WHAT_WAS_ASSUMED.get(slot, slot.replace("_", " "))
+            reasons.append(f"{what} was assumed to be {', '.join(criterion.get('values') or [])}")
+    return reasons
+
+
 def route_after_plan(state: ScoutState) -> str:
-    """Pause for plan approval only when the run asked for it."""
-    return "approve_plan" if state.get("review_plan") else "fetch"
+    """Conditional edge: pause on the plan when something was assumed, or when asked to."""
+    return "approve_plan" if state.get("review_plan") or review_reasons(state) else "fetch"
 
 
 def _clean_list(value, limit: int) -> list[str]:
@@ -69,7 +88,8 @@ def apply_plan_edits(plan: dict, edits: dict | None) -> tuple[dict, list[str]]:
 def approve_plan(state: ScoutState) -> dict:
     # interrupt() first: this node re-runs from the top on resume (see clarify.py).
     resumed = interrupt(
-        {"type": "plan", "plan": state["plan"], "interpretation": state.get("interpretation", "")}
+        {"type": "plan", "plan": state["plan"], "interpretation": state.get("interpretation", ""),
+         "reasons": review_reasons(state)}
     )
     edits = resumed.get("edits") if isinstance(resumed, dict) else None
     updated, changes = apply_plan_edits(state["plan"], edits)
